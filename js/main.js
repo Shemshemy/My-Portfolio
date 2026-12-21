@@ -462,14 +462,19 @@ document.addEventListener('DOMContentLoaded', () => {
               const card = document.createElement('div');
               card.className = 'work-card';
               card.innerHTML = `
+                <div class="work-card-visual" aria-hidden="true">
+                  <span class="work-visual-label">${escapeHtml(p.title)}</span>
+                  <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
+                  ${p.image_url ? `<img class="work-card-image" src="${escapeHtml(p.image_url)}" alt="" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">` : ''}
+                </div>
                 <div class="work-card-content">
-                  <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">
+                  <div class="work-card-category">
                     ${escapeHtml(p.category || 'Featured Work')}
                   </div>
                   <h3 class="work-card-title">${escapeHtml(p.title)}</h3>
                   <p class="work-card-desc">${escapeHtml(p.subtitle || p.description.substring(0, 85) + '...')}</p>
                 </div>
-                <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
+                <div class="work-actions">
                   <button class="btn-work-live" data-project="${key}">Details</button>
                   ${p.live_url ? `<a href="${escapeHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>` : ''}
                 </div>

@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/editorial-redesign.css">
 </head>
 <body>
 
@@ -57,37 +58,22 @@
              1. HEADER
              ================================================================ -->
         <header class="site-header">
-          <!-- Hamburger Toggle -->
+          <!-- Brand mark -->
+          <a href="#" class="site-logo">
+            <img src="assets/images/New%20order/Logos/Logowhite.png" alt="Dennis Data &amp; Design logo">
+          </a>
+
+          <nav class="site-nav" aria-label="Main navigation">
+            <a href="#works">Work</a>
+            <a href="#about">About</a>
+            <a href="#skills">Services</a>
+            <a href="#quote">Contact</a>
+          </nav>
+
           <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
             <span class="menu-line"></span>
             <span class="menu-line"></span>
           </button>
-
-          <!-- BlackOrange Logo -->
-          <a href="#" class="site-logo">
-            <span class="logo-black">Dennis</span><span class="logo-orange">Limo</span>
-          </a>
-
-          <!-- Header Actions -->
-          <div class="header-actions">
-            <a href="mailto:shemdennis5@gmail.com" class="name-toggle-btn" title="Send Email">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Hire Me</span>
-            </a>
-            <button class="name-toggle-btn" id="resumeModalBtn" title="View Full Resume & Credentials">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-              </svg>
-              <span>View CV</span>
-            </button>
-          </div>
         </header>
 
         <!-- ================================================================
@@ -139,23 +125,24 @@
 
           <!-- Hero Left Content -->
           <div class="hero-content">
-            <div class="hero-subtitle">Hello</div>
+            <div class="hero-subtitle">Available for data &amp; software projects</div>
             <h1 class="hero-title">
-              I'm <span class="highlight-name" id="heroName">Dennis Shem Limo</span>
+              CREATE
             </h1>
             <p class="hero-desc" id="heroDesc">
-              Data Analyst • Python Developer • Data Scientist based in Nairobi, Kenya (Remote-Ready).
+              Data tools that clarify.<br>Software that moves work forward.
             </p>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-              <a href="#about" class="btn-primary">Learn more</a>
-              <a href="#works" class="btn-primary" style="background: var(--bg-card-elevated); border: 1px solid var(--border-highlight); box-shadow: none;">View Projects</a>
+              <a href="#works" class="btn-primary">View work <span aria-hidden="true">↗</span></a>
             </div>
           </div>
+
+          <aside class="hero-availability"><span>AVAILABLE FOR</span><strong>Freelance<br>Projects</strong></aside>
 
           <!-- Hero Right 3D Visual -->
           <div class="hero-visual">
             <div class="avatar-container" data-parallax-speed="14" data-parallax-rotate="2">
-              <img src="assets/images/avatar-3d.png" alt="3D Floating Developer Avatar" class="avatar-image" id="heroAvatarImg">
+              <img src="assets/images/New%20order/Portfolio.png" alt="Dennis Shem Limo in his graduation attire" class="avatar-image" id="heroAvatarImg">
             </div>
           </div>
         </section>
@@ -216,12 +203,17 @@
 
             <!-- Project 1: OrbitIQ -->
             <div class="work-card">
+              <div class="work-card-visual work-visual-orbit" aria-hidden="true">
+                <span class="work-visual-label">ORBITIQ · PLACEMENT PLANNER</span>
+                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
+                <img class="work-card-image" src="assets/images/blog-1.jpg" alt="">
+              </div>
               <div class="work-card-content">
                 <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Solo Project • Live on Render</div>
                 <h3 class="work-card-title">OrbitIQ</h3>
                 <p class="work-card-desc">KCSE Results &amp; University Placement Advisor with automated OCR grade extraction.</p>
               </div>
-              <div style="display: flex; gap: 0.8rem; align-items: center;">
+              <div class="work-actions">
                 <button class="btn-work-live" data-project="orbitiq">Details</button>
                 <a href="https://orbitiq-cic0.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
               </div>
@@ -229,12 +221,17 @@
 
             <!-- Project 2: Business Loan Application Platform -->
             <div class="work-card">
+              <div class="work-card-visual work-visual-loan" aria-hidden="true">
+                <span class="work-visual-label">BUSINESS LOAN · WORKFLOW</span>
+                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
+                <img class="work-card-image" src="assets/images/blog-2.jpg" alt="">
+              </div>
               <div class="work-card-content">
                 <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Commercial SaaS • Team Project</div>
                 <h3 class="work-card-title">Business Loan Platform</h3>
                 <p class="work-card-desc">Secure microfinance loan system with RBAC permissions and session security.</p>
               </div>
-              <div style="display: flex; gap: 0.8rem; align-items: center;">
+              <div class="work-actions">
                 <button class="btn-work-live" data-project="loan">Details</button>
                 <a href="https://menace.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
               </div>
@@ -242,12 +239,17 @@
 
             <!-- Project 3: Koitalel Samoei University Website -->
             <div class="work-card">
+              <div class="work-card-visual work-visual-portal" aria-hidden="true">
+                <span class="work-visual-label">KOITALEL SAMOEI · PORTAL</span>
+                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
+                <img class="work-card-image" src="assets/images/blog-3.jpg" alt="">
+              </div>
               <div class="work-card-content">
                 <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Freelance Project • Live System</div>
                 <h3 class="work-card-title">Koitalel Samoei Portal</h3>
                 <p class="work-card-desc">Public client portal &amp; comprehensive administrative management workflows.</p>
               </div>
-              <div style="display: flex; gap: 0.8rem; align-items: center;">
+              <div class="work-actions">
                 <button class="btn-work-live" data-project="ksu">Details</button>
                 <a href="https://ksu-5wmg.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
               </div>
@@ -255,12 +257,17 @@
 
             <!-- Project 4: Dengue Fever Clinical Data Analysis -->
             <div class="work-card">
+              <div class="work-card-visual work-visual-dengue" aria-hidden="true">
+                <span class="work-visual-label">DENGUE FEVER · ANALYTICS</span>
+                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
+                <img class="work-card-image" src="assets/images/blog-1.jpg" alt="">
+              </div>
               <div class="work-card-content">
                 <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Clinic Client Project • 1 Year</div>
                 <h3 class="work-card-title">Dengue Fever Clinical Analytics</h3>
                 <p class="work-card-desc">Longitudinal healthcare trend tracking and visual dashboards for clinical staff.</p>
               </div>
-              <div style="display: flex; gap: 0.8rem; align-items: center;">
+              <div class="work-actions">
                 <button class="btn-work-live" data-project="dengue">Details</button>
               </div>
             </div>
@@ -531,7 +538,7 @@
       <div>
         <div class="drawer-header">
           <div class="site-logo">
-            <span class="logo-black">Dennis</span><span class="logo-orange">Limo</span>
+            <img src="assets/images/New%20order/Logos/Logowhite.png" alt="Dennis Data &amp; Design logo">
           </div>
           <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu">&times;</button>
         </div>
@@ -549,6 +556,7 @@
       <div class="drawer-footer">
         <p>Nairobi, Kenya • Remote-Ready</p>
         <p style="color: var(--primary-orange); margin-top: 0.3rem;">shemdennis5@gmail.com</p>
+        <button class="drawer-resume-button" id="resumeModalBtn" type="button">View résumé &amp; credentials ↗</button>
         <div style="margin-top: 1rem;">
           <a href="/admin" style="font-size: 0.76rem; color: #a1a1aa; border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem;">
             <span>🔒</span> Admin Inbox
