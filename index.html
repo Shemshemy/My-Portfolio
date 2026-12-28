@@ -152,16 +152,18 @@
     </svg>
 
     <!-- Top Micro-Navigation Bar -->
-    <header class="relative z-30 pt-5 sm:pt-6 flex items-center justify-between gap-4 border-b border-zinc-300/80 pb-3.5 text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-zinc-800">
-      <span class="truncate pr-4">UI/UX Developer, Data Scientist &amp; Product Designer</span>
+    <header class="relative z-30 pt-4 sm:pt-6 flex items-center justify-between gap-3 border-b border-zinc-300/80 pb-3 sm:pb-3.5 text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-zinc-800">
+      <span class="sm:hidden truncate">UI/UX • Data • Code</span>
+      <span class="hidden sm:inline truncate pr-4">UI/UX Developer, Data Scientist &amp; Product Designer</span>
       <nav class="hidden md:flex items-center gap-7 text-zinc-500" aria-label="Main navigation">
         <a href="#work" class="hover:text-zinc-900 transition-colors">Work</a>
         <a href="#capabilities" class="hover:text-zinc-900 transition-colors">Capabilities</a>
         <a href="#about" class="hover:text-zinc-900 transition-colors">About</a>
       </nav>
       <div class="flex items-center gap-3 shrink-0">
-        <a href="#contact" class="group inline-flex items-center gap-2 shrink-0 hover:text-[#FF5500] transition-colors">
-          <span>Available for Projects</span>
+        <a href="#contact" class="group inline-flex items-center gap-1.5 sm:gap-2 shrink-0 hover:text-[#FF5500] transition-colors">
+          <span class="sm:hidden">Hire Me</span>
+          <span class="hidden sm:inline">Available for Projects</span>
           <span class="text-base leading-none font-normal transition-transform duration-200 group-hover:rotate-90">+</span>
         </a>
         <button id="menuToggle" type="button" class="md:hidden inline-flex flex-col justify-center items-center w-8 h-8 border border-zinc-300/80 bg-white/80 gap-1.5" aria-label="Open navigation menu">
@@ -172,14 +174,14 @@
     </header>
 
     <!-- Layer 1: Oversized Background Display Type -->
-    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 top-16 sm:top-20 lg:top-24 z-10 flex justify-center px-5 sm:px-10 lg:px-14">
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 top-[4.25rem] sm:top-20 lg:top-24 z-10 flex justify-center px-5 sm:px-10 lg:px-14">
       <h1 class="font-display hero-mega-text hero-mega-animate uppercase text-[#FF5500] text-center w-full">
         PORTFOLIO
       </h1>
     </div>
 
     <!-- Layer 2: Center Cutout Portrait -->
-    <div class="pointer-events-none select-none absolute -bottom-[7vh] sm:-bottom-[10vh] lg:-bottom-[13vh] left-1/2 -translate-x-1/2 z-20 flex items-end justify-center w-full">
+    <div class="pointer-events-none select-none absolute bottom-[7.5rem] sm:-bottom-[10vh] lg:-bottom-[13vh] left-1/2 -translate-x-1/2 z-20 flex items-end justify-center w-full">
       <picture>
         <source srcset="assets/images/dennis-portrait.webp" type="image/webp" />
         <img
@@ -189,23 +191,33 @@
           height="1500"
           fetchpriority="high"
           decoding="async"
-          class="h-[78vh] sm:h-[92vh] lg:h-[108vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.08)]"
+          class="h-[58dvh] sm:h-[92vh] lg:h-[108vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.08)]"
         />
       </picture>
     </div>
 
-    <!-- Layer 3A: Left Bio Column -->
-    <div class="absolute bottom-6 sm:bottom-9 lg:bottom-11 left-5 sm:left-10 lg:left-14 z-30 max-w-[260px] bg-white/75 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none p-3 sm:p-0 rounded-lg">
-      <p class="font-display text-xl sm:text-2xl lg:text-3xl text-zinc-900 tracking-wide leading-none mb-1">
+    <!-- Mobile Bottom Scrim for Clean Editorial Contrast -->
+    <div aria-hidden="true" class="sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-56 z-20 bg-gradient-to-t from-[#F4F4F5] via-[#F4F4F5]/95 to-transparent"></div>
+
+    <!-- Layer 3A: Left Bio Column (Full-width bottom stack on mobile, bottom-left on sm+) -->
+    <div class="absolute bottom-5 sm:bottom-9 lg:bottom-11 inset-x-5 sm:inset-x-auto sm:left-10 lg:left-14 z-30 sm:max-w-[260px]">
+      <p class="font-display text-lg sm:text-2xl lg:text-3xl text-zinc-900 tracking-wide leading-none mb-0.5 sm:mb-1">
         Hello, I’m
       </p>
-      <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase text-zinc-900 leading-[0.88] tracking-tight mb-2.5 sm:mb-3.5">
+      <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase text-zinc-900 leading-[0.88] tracking-tight mb-2 sm:mb-3.5">
         DENNIS
       </h2>
-      <p class="text-xs sm:text-sm leading-relaxed text-zinc-700 sm:text-zinc-600 min-h-[3.25rem]">
+      <p class="text-xs sm:text-sm leading-relaxed text-zinc-700 sm:text-zinc-600 min-h-[2.6rem] sm:min-h-[3.25rem]">
         I build <span id="heroTypewriter" class="text-zinc-900 font-semibold">high-craft interfaces,</span><span class="typewriter-cursor" aria-hidden="true">|</span>
         <span class="block text-zinc-600 mt-0.5">engineered with data &amp; code.</span>
       </p>
+
+      <!-- Mobile 3-Discipline Strip (Mirrors Desktop Right Column) -->
+      <div class="sm:hidden mt-3 pt-2.5 border-t border-b border-zinc-300/80 pb-2.5 grid grid-cols-3 divide-x divide-zinc-300/80 text-center">
+        <a href="#capabilities" class="font-display text-base tracking-wide uppercase text-zinc-900">UI/UX</a>
+        <a href="#work" class="font-display text-base tracking-wide uppercase text-[#FF5500]">DATA SCIENCE</a>
+        <a href="#work" class="font-display text-base tracking-wide uppercase text-zinc-900">CODE</a>
+      </div>
     </div>
 
     <!-- Layer 3B: Right Disciplines Column -->
