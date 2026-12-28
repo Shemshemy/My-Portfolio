@@ -42,6 +42,23 @@ body.no-scroll {
   transform-origin: top center;
 }
 
+@keyframes portfolioFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scaleY(1.12);
+    letter-spacing: 0.02em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1.06);
+    letter-spacing: -0.025em;
+  }
+}
+
+.hero-mega-animate {
+  animation: portfolioFadeIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
 .editorial-canvas {
   background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f4f5 100%);
 }
@@ -252,6 +269,30 @@ body.no-scroll {
   transform-box: fill-box;
   transform-origin: center;
   animation: heroNodePulse 3.6s ease-in-out infinite;
+}
+
+@keyframes footerDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.92); }
+}
+
+.footer-dot-pulse {
+  animation: footerDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes projectSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-card-enter {
+  animation: projectSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

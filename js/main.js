@@ -645,14 +645,87 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 10. PROJECT CATEGORY FILTERING & COPY EMAIL
+  // 10. COMPACT PROJECT STAGE (PAGINATED ANIMATE-IN + CATEGORY FILTER + EMAIL)
   // ==========================================================================
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('#projects-grid .project-card');
+  const projectsGrid = document.getElementById('projects-grid');
+  const projectCards = Array.from(document.querySelectorAll('#projects-grid .project-card'));
+  const prevBtn = document.getElementById('projectsPrevBtn');
+  const nextBtn = document.getElementById('projectsNextBtn');
+  const pageCounter = document.getElementById('projectsPageCounter');
+  const dotsContainer = document.getElementById('projectsDots');
+
+  let activeFilter = 'all';
+  let currentPage = 0;
+
+  function getPerPage() {
+    return window.innerWidth >= 768 ? 2 : 1;
+  }
+
+  function renderProjectStage(animate = true) {
+    if (!projectCards.length) return;
+    const perPage = getPerPage();
+    const matching = projectCards.filter(
+      (card) => activeFilter === 'all' || card.getAttribute('data-category') === activeFilter
+    );
+    const totalPages = Math.max(1, Math.ceil(matching.length / perPage));
+    if (currentPage >= totalPages) currentPage = totalPages - 1;
+    if (currentPage < 0) currentPage = 0;
+
+    const start = currentPage * perPage;
+    const end = start + perPage;
+
+    projectCards.forEach((card) => {
+      card.style.display = 'none';
+      card.classList.remove('project-card-enter');
+      card.style.animationDelay = '';
+    });
+
+    const visibleSlice = matching.slice(start, end);
+    visibleSlice.forEach((card, idx) => {
+      card.style.display = 'flex';
+      card.classList.add('is-visible');
+      if (animate) {
+        void card.offsetWidth;
+        card.style.animationDelay = `${idx * 80}ms`;
+        card.classList.add('project-card-enter');
+      }
+    });
+
+    if (pageCounter) {
+      const firstNum = String(start + 1).padStart(2, '0');
+      const lastNum = String(Math.min(end, matching.length)).padStart(2, '0');
+      const totalNum = String(matching.length).padStart(2, '0');
+      pageCounter.textContent = matching.length > 0
+        ? `${firstNum}${firstNum !== lastNum ? ` — ${lastNum}` : ''} / ${totalNum}`
+        : '00 / 00';
+    }
+
+    if (prevBtn) prevBtn.disabled = currentPage === 0;
+    if (nextBtn) nextBtn.disabled = currentPage >= totalPages - 1;
+
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalPages; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Project page ${i + 1}`);
+        dot.className = i === currentPage
+          ? 'w-6 h-1.5 bg-[#FF5500] transition-all'
+          : 'w-2.5 h-1.5 bg-zinc-300 hover:bg-zinc-500 transition-all';
+        dot.addEventListener('click', () => {
+          currentPage = i;
+          renderProjectStage(true);
+        });
+        dotsContainer.appendChild(dot);
+      }
+    }
+  }
 
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      currentPage = 0;
 
       filterButtons.forEach((b) => {
         b.classList.remove('active', 'bg-zinc-900', 'text-white', 'border-zinc-900');
@@ -661,12 +734,49 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active', 'bg-zinc-900', 'text-white', 'border-zinc-900');
       btn.classList.remove('border-zinc-300', 'text-zinc-700');
 
-      projectCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        card.style.display = (filter === 'all' || category === filter) ? 'flex' : 'none';
-      });
+      renderProjectStage(true);
     });
   });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 0) {
+        currentPage--;
+        renderProjectStage(true);
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const perPage = getPerPage();
+      const matchingCount = projectCards.filter(
+        (card) => activeFilter === 'all' || card.getAttribute('data-category') === activeFilter
+      ).length;
+      if (currentPage < Math.ceil(matchingCount / perPage) - 1) {
+        currentPage++;
+        renderProjectStage(true);
+      }
+    });
+  }
+
+  // Touch swipe support on the project stage
+  if (projectsGrid) {
+    let touchStartX = 0;
+    projectsGrid.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    projectsGrid.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        if (dx < 0 && nextBtn && !nextBtn.disabled) nextBtn.click();
+        if (dx > 0 && prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener('resize', () => renderProjectStage(false));
+  renderProjectStage(false);
 
   const copyEmailBtn = document.getElementById('copy-email-btn');
   if (copyEmailBtn) {
@@ -790,6 +900,42 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     updateScrollProgress();
+  }
+
+  // D. Footer "LET'S BUILD." Scroll-Triggered Typewriter
+  const footerHeading = document.getElementById('footerMegaHeading');
+  const footerTypeEl = document.getElementById('footerTypewriter');
+  const footerDotEl = document.getElementById('footerDot');
+  if (footerHeading && footerTypeEl && footerDotEl) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      footerDotEl.classList.add('footer-dot-pulse');
+    } else {
+      const targetText = 'LET’S BUILD';
+      footerTypeEl.textContent = '';
+      footerDotEl.style.opacity = '0';
+
+      const footerObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          obs.unobserve(entry.target);
+
+          let i = 0;
+          const typeFooter = () => {
+            i++;
+            footerTypeEl.textContent = targetText.slice(0, i);
+            if (i < targetText.length) {
+              setTimeout(typeFooter, 65);
+            } else {
+              footerDotEl.style.opacity = '1';
+              footerDotEl.classList.add('footer-dot-pulse');
+            }
+          };
+          setTimeout(typeFooter, 150);
+        });
+      }, { threshold: 0.25 });
+
+      footerObserver.observe(footerHeading);
+    }
   }
 
 });
