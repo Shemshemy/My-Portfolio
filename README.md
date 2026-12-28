@@ -61,6 +61,23 @@ gunicorn --config gunicorn.conf.py app:app
 - Admin portal: [http://localhost:5000/admin](http://localhost:5000/admin) (Configured via `PORTFOLIO_ADMIN_KEY`, default in local dev: `dennis2024`)
 - Health check: [http://localhost:5000/health](http://localhost:5000/health)
 
+## Copy SQLite data to Prisma Postgres
+
+The Prisma schema in `prisma/schema.prisma` matches the portfolio tables. Create an empty Prisma Postgres database, then add its connection string as `DATABASE_URL` in your local `.env` file. Keep this file out of version control. The import script requires a direct PostgreSQL connection string. If your Prisma URL uses `prisma+postgres://`, set `DIRECT_DATABASE_URL` to the direct PostgreSQL URL from your provider as well.
+
+From the project directory, with the Python virtual environment active, run
+
+```bash
+npm install
+pip install -r prisma/requirements.txt
+npx prisma db push
+python prisma/import_sqlite.py
+```
+
+The import copies projects, skills, blogs, and profile data from `portfolio.db` (or `DATABASE_PATH`). It stops if any selected destination table already contains rows. To also copy contact messages and visitor analytics, add `--include-private` to the import command. These tables can contain personal information.
+
+The Flask app still reads and writes SQLite. Switching the running site to PostgreSQL requires a separate backend integration. Uploaded image files also need to be moved separately if the destination deployment cannot access the existing files.
+
 ---
 
 ## ☁️ Deployment Options

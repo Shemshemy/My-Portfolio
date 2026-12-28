@@ -172,22 +172,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 6. RESUME / CV MODAL
   // ==========================================================================
-  const resumeModalBtn = document.getElementById('resumeModalBtn');
-  if (resumeModalBtn) {
-    resumeModalBtn.addEventListener('click', () => {
+  const resumeModalButtons = document.querySelectorAll('.js-open-resume, #resumeModalBtn');
+  if (resumeModalButtons.length > 0) {
+    const openResumeModal = () => {
       const resumeContent = `
-        <div style="display: flex; flex-direction: column; gap: 1.5rem; color: #e4e4e7;">
-          <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem;">
-            <h4 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.3rem;">Dennis Shem O. Limo</h4>
-            <p style="color: var(--primary-orange); font-weight: 600; font-size: 0.95rem;">Data Analyst • Python Developer • Data Science</p>
-            <p style="font-size: 0.85rem; color: #9c9ca8; margin-top: 0.3rem;">
+        <div style="display: flex; flex-direction: column; gap: 1.4rem; color: #3f3f46;">
+          <div style="border-bottom: 1px solid #e4e4e7; padding-bottom: 1rem;">
+            <h4 style="font-size: 1.2rem; font-weight: 700; color: #18181b; margin-bottom: 0.25rem;">Dennis Shem O. Limo</h4>
+            <p style="color: #FF5500; font-weight: 600; font-size: 0.92rem;">Data Analyst • Python Developer • Data Science</p>
+            <p style="font-size: 0.85rem; color: #71717a; margin-top: 0.3rem;">
               📍 Nairobi, Kenya (Remote-Ready) &nbsp;|&nbsp; ✉️ shemdennis5@gmail.com &nbsp;|&nbsp; 📞 +254 721 877 088
             </p>
           </div>
 
           <div>
-            <h5 style="color: var(--primary-orange); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Education & Certifications</h5>
-            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem;">
+            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Education & Certifications</h5>
+            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; color: #27272a;">
               <li><strong>Maseno University</strong> — Bachelor of Science in Computer Science (2016 – 2021)</li>
               <li><strong>Moringa School</strong> — Data Science & Artificial Intelligence Certification (2025)</li>
               <li><strong>Cisco Networking Academy</strong> — Cisco CCNA (Routing & Switching — Full Track) (2019 – 2020)</li>
@@ -196,46 +196,51 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div>
-            <h5 style="color: var(--primary-orange); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Professional Experience</h5>
+            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Professional Experience</h5>
             <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.88rem;">
               <div>
-                <span style="font-weight: 700; color: #fff;">Freelance Data Analyst, Developer & Researcher</span> <span style="color: #9c9ca8;">(2019 – Present)</span>
-                <p style="color: #a1a1aa; margin-top: 0.2rem;">End-to-end analytics, automated reporting pipelines, OCR workflows, and predictive ML models.</p>
+                <span style="font-weight: 700; color: #18181b;">Freelance Data Analyst, Developer & Researcher</span> <span style="color: #71717a;">(2019 – Present)</span>
+                <p style="color: #52525b; margin-top: 0.2rem;">End-to-end analytics, automated reporting pipelines, OCR workflows, and predictive ML models.</p>
               </div>
               <div>
-                <span style="font-weight: 700; color: #fff;">IT Intern — Data & Systems Support</span> <span style="color: #9c9ca8;">(State Dept of Lands & Physical Planning)</span>
-                <p style="color: #a1a1aa; margin-top: 0.2rem;">IFMIS quality assurance and validation, departmental hardware/software troubleshooting.</p>
+                <span style="font-weight: 700; color: #18181b;">IT Intern — Data & Systems Support</span> <span style="color: #71717a;">(State Dept of Lands & Physical Planning)</span>
+                <p style="color: #52525b; margin-top: 0.2rem;">IFMIS quality assurance and validation, departmental hardware/software troubleshooting.</p>
               </div>
               <div>
-                <span style="font-weight: 700; color: #fff;">Field Engineer Intern</span> <span style="color: #9c9ca8;">(Net Mtaani, 2023)</span>
-                <p style="color: #a1a1aa; margin-top: 0.2rem;">Maintained network infrastructure and resolved connectivity bottlenecks, improving uptime by 15%.</p>
+                <span style="font-weight: 700; color: #18181b;">Field Engineer Intern</span> <span style="color: #71717a;">(Net Mtaani, 2023)</span>
+                <p style="color: #52525b; margin-top: 0.2rem;">Maintained network infrastructure and resolved connectivity bottlenecks, improving uptime by 15%.</p>
               </div>
               <div>
-                <span style="font-weight: 700; color: #fff;">IT Attaché</span> <span style="color: #9c9ca8;">(County Government of Nandi, 2019)</span>
-                <p style="color: #a1a1aa; margin-top: 0.2rem;">Digitized and organized land records using IFMIS databases, enhancing retrieval speed and data integrity.</p>
+                <span style="font-weight: 700; color: #18181b;">IT Attaché</span> <span style="color: #71717a;">(County Government of Nandi, 2019)</span>
+                <p style="color: #52525b; margin-top: 0.2rem;">Digitized and organized land records using IFMIS databases, enhancing retrieval speed and data integrity.</p>
               </div>
             </div>
           </div>
 
           <div>
-            <h5 style="color: var(--primary-orange); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Languages & Availability</h5>
-            <p style="font-size: 0.88rem; color: #a1a1aa;">
+            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Languages & Availability</h5>
+            <p style="font-size: 0.88rem; color: #52525b;">
               <strong>Languages:</strong> English (Fluent), Swahili (Fluent)<br>
               <strong>Availability:</strong> Immediately available for full-time, contract, or remote engagements worldwide.
             </p>
           </div>
 
-          <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
-            <a href="mailto:shemdennis5@gmail.com" class="btn-primary" style="font-size: 0.88rem; padding: 0.6rem 1.4rem;">
+          <div style="display: flex; gap: 0.75rem; margin-top: 0.25rem; flex-wrap: wrap;">
+            <a href="mailto:shemdennis5@gmail.com" class="btn-primary" style="font-size: 0.86rem; padding: 0.6rem 1.4rem;">
               Contact Dennis ✉️
             </a>
-            <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener" style="padding: 0.6rem 1.4rem; background: #222228; color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener" style="padding: 0.6rem 1.4rem; background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d8; border-radius: 999px; font-weight: 600; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem;">
               LinkedIn Profile ↗
             </a>
           </div>
         </div>
       `;
       openModal('Curriculum Vitae — Dennis Shem O. Limo', resumeContent);
+      logEvent('cv_view', 'Curriculum Vitae Modal');
+    };
+
+    resumeModalButtons.forEach((btn) => {
+      btn.addEventListener('click', openResumeModal);
     });
   }
 
@@ -250,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['Python', 'OCR Computer Vision', 'KUCCPS Calculation Engine', 'Jupyter', 'HTML/CSS', 'Render'],
       desc: `
         Engineered an end-to-end university advisory tool that streamlines student qualification evaluation:
-        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #d4d4d8;">
+        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #52525b;">
           <li>Automated OCR pipeline extracting subject grades from KCSE slip photos to populate student records seamlessly.</li>
           <li>Engineered KUCCPS cluster point calculation engine across diverse course categories based on extracted results.</li>
           <li>Built dynamic course-matching logic and automated PDF generation producing tailored student advisory reports.</li>
@@ -264,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['Python', 'RBAC Security', 'Session Management', 'Audit Logging', 'PythonAnywhere', 'HTML5'],
       desc: `
         Co-developed a secure microfinance loan management platform designed for commercial SaaS deployment:
-        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #d4d4d8;">
+        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #52525b;">
           <li>Architected role-based access control (RBAC) enabling Loan Officers to securely process client applications.</li>
           <li>Implemented strict session security protocols, including automated session reset on window/browser termination.</li>
           <li>Developed backend approval logic in Python with audit-ready action tracking alongside responsive interfaces.</li>
@@ -278,7 +283,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['Python Full-Stack', 'Admin CMS Engine', 'Dynamic RBAC', 'Render', 'Responsive Web'],
       desc: `
         Comprehensive institutional portal for Koitalel Samoei University:
-        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #d4d4d8;">
+        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #52525b;">
           <li>Developing both the public client-facing portal and administrative management system.</li>
           <li>Building dynamic admin panel capabilities for secure content editing, role management, and operational workflows.</li>
           <li>Ensuring high availability, mobile responsiveness, and intuitive navigation for staff and prospective students.</li>
@@ -292,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stack: ['Python', 'Pandas', 'Power BI', 'Seaborn', 'Statistical Modeling', 'Healthcare Analytics'],
       desc: `
         Led clinical data analysis on longitudinal healthcare datasets over a 1-year duration to assist medical decision-making:
-        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #d4d4d8;">
+        <ul style="margin: 0.8rem 0 0.8rem 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; color: #52525b;">
           <li>Tracked dengue fever case trends, seasonal infection patterns, and patient demographic risk profiles.</li>
           <li>Generated rigorous statistical reports and visual dashboards enabling medical staff to make informed, data-driven decisions.</li>
           <li>Cleaned and imputed large-scale clinical records to maintain high predictive data integrity.</li>
@@ -315,19 +320,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const content = `
           <div style="display: flex; flex-direction: column; gap: 1.2rem;">
-            <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 0.05em;">
+            <div style="font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF5500; text-transform: uppercase; letter-spacing: 0.06em;">
               ${escapeHtml(project.category || '')}
             </div>
-            <div style="font-size: 0.95rem; color: #f4f4f6; line-height: 1.6;">${project.desc || escapeHtml(project.description || '')}</div>
+            <div style="font-size: 0.95rem; color: #3f3f46; line-height: 1.65;">${project.desc || escapeHtml(project.description || '')}</div>
             <div>
-              <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 0.05em;">Tech Stack</span>
+              <span style="font-size: 0.78rem; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FF5500; text-transform: uppercase; letter-spacing: 0.06em;">Tech Stack</span>
               <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-                ${stackArray.map(s => `<span style="background: rgba(255,87,34,0.15); color: #ff8a65; border: 1px solid rgba(255,87,34,0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;">${escapeHtml(s.trim())}</span>`).join('')}
+                ${stackArray.map(s => `<span style="background: rgba(255,85,0,0.08); color: #FF5500; border: 1px solid rgba(255,85,0,0.25); padding: 4px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 500;">${escapeHtml(s.trim())}</span>`).join('')}
               </div>
             </div>
-            <div style="margin-top: 1.2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-              ${project.url || project.live_url ? `<a href="${escapeHtml(project.url || project.live_url)}" target="_blank" rel="noopener" class="btn-primary" style="font-size: 0.9rem; padding: 0.6rem 1.4rem;" onclick="logEvent('project_click', '${escapeHtml(project.url || project.live_url)}')">Launch Live System ↗</a>` : ''}
-              <button onclick="closeModal()" style="padding: 0.6rem 1.4rem; background: #222228; color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.9rem;">
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              ${project.url || project.live_url ? `<a href="${escapeHtml(project.url || project.live_url)}" target="_blank" rel="noopener" class="btn-primary js-track-project" data-url="${escapeHtml(project.url || project.live_url)}" style="font-size: 0.86rem; padding: 0.6rem 1.4rem;">Launch Live System ↗</a>` : ''}
+              <button type="button" class="js-close-modal" style="padding: 0.6rem 1.4rem; background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d8; border-radius: 999px; font-weight: 600; font-size: 0.86rem; cursor: pointer;">
                 Close
               </button>
             </div>
@@ -335,6 +340,10 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         openModal(project.title, content);
+        const closeBtn = modalBody.querySelector('.js-close-modal');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        const trackLink = modalBody.querySelector('.js-track-project');
+        if (trackLink) trackLink.addEventListener('click', () => logEvent('project_click', trackLink.getAttribute('data-url')));
       };
     });
   }
@@ -351,14 +360,14 @@ document.addEventListener('DOMContentLoaded', () => {
       date: 'Technical Case Study',
       readTime: '6 min read',
       content: `
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           In building <strong>OrbitIQ</strong>, our primary bottleneck was manual data entry: students typing dozens of individual KCSE grades led to frequent input errors and skewed university cluster calculations.
         </p>
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           By architecting an automated <strong>Optical Character Recognition (OCR) pipeline</strong> using computer vision pre-processing (deskewing, adaptive thresholding, and ROI isolation), we automated grade extraction directly from photos taken with mobile phones.
         </p>
-        <h4 style="color: var(--primary-orange); margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
-        <p style="color: #a1a1aa; line-height: 1.6;">
+        <h4 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
+        <p style="color: #52525b; line-height: 1.6;">
           Robust preprocessing (noise reduction and contrast enhancement) before feeding images into the OCR engine improved character confidence by over 38% on low-quality smartphone captures.
         </p>
       `
@@ -368,14 +377,14 @@ document.addEventListener('DOMContentLoaded', () => {
       date: 'Architecture & Security',
       readTime: '5 min read',
       content: `
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           In financial microfinance platforms, user permission leaks represent catastrophic compliance risks. In the Business Loan Application Platform, we designed a zero-trust <strong>Role-Based Access Control (RBAC)</strong> model.
         </p>
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           Every endpoint verifies granular permission tokens on the server rather than trusting client-side flags. Furthermore, we implemented aggressive session termination upon window close or tab defocus to protect sensitive borrower financial records.
         </p>
-        <h4 style="color: var(--primary-orange); margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
-        <p style="color: #a1a1aa; line-height: 1.6;">
+        <h4 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
+        <p style="color: #52525b; line-height: 1.6;">
           Never rely on client-side state for authorization. Security in SaaS requires server-side permission trees combined with automated audit trails for every state change.
         </p>
       `
@@ -385,14 +394,14 @@ document.addEventListener('DOMContentLoaded', () => {
       date: 'Data Science & Health',
       readTime: '7 min read',
       content: `
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           During our 1-year clinical study on Dengue fever infection dynamics, we synthesized longitudinal patient metrics to forecast outbreak peaks.
         </p>
-        <p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">
+        <p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">
           Using Python (Pandas and Seaborn) alongside interactive Power BI reporting dashboards, medical personnel could monitor infection clusters in real time, shifting resource allocation proactively ahead of epidemic spikes.
         </p>
-        <h4 style="color: var(--primary-orange); margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
-        <p style="color: #a1a1aa; line-height: 1.6;">
+        <h4 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 1.2rem 0 0.5rem 0;">Key Takeaway:</h4>
+        <p style="color: #52525b; line-height: 1.6;">
           Data analysis in healthcare is only as valuable as its clinical interpretability. Visual dashboards designed with medical workflows in mind drove tangible improvements in early intervention response times.
         </p>
       `
@@ -419,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let formattedContent = post.content || '';
         if (!formattedContent.includes('<p>') && !formattedContent.includes('<div>')) {
-          formattedContent = formattedContent.split('\n\n').map(para => `<p style="color: #d4d4d8; line-height: 1.75; margin-bottom: 1.2rem;">${escapeHtml(para)}</p>`).join('');
+          formattedContent = formattedContent.split('\n\n').map(para => `<p style="color: #3f3f46; line-height: 1.75; margin-bottom: 1.1rem;">${escapeHtml(para)}</p>`).join('');
         }
 
         const modalHtml = `
@@ -455,31 +464,31 @@ document.addEventListener('DOMContentLoaded', () => {
           const worksGrid = document.querySelector('.works-grid');
           if (worksGrid) {
             worksGrid.innerHTML = '';
-            projData.projects.forEach(p => {
+            projData.projects.forEach((p, idx) => {
               const key = 'proj_' + p.id;
               dynamicProjectsMap[key] = p;
+              const num = String(idx + 1).padStart(2, '0');
 
-              const card = document.createElement('div');
-              card.className = 'work-card';
-              card.innerHTML = `
-                <div class="work-card-visual" aria-hidden="true">
-                  <span class="work-visual-label">${escapeHtml(p.title)}</span>
-                  <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
-                  ${p.image_url ? `<img class="work-card-image" src="${escapeHtml(p.image_url)}" alt="" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">` : ''}
+              const row = document.createElement('div');
+              row.className = 'py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center group hover:bg-white/60 transition-colors px-2 -mx-2';
+              row.innerHTML = `
+                <div class="lg:col-span-1 font-mono text-sm text-zinc-400 group-hover:text-[#FF5500] transition-colors">${num}</div>
+                <div class="lg:col-span-5">
+                  <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-1.5">${escapeHtml(p.category || 'Featured Work')}</div>
+                  <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 leading-none mb-2">${escapeHtml(p.title)}</h3>
+                  <p class="text-sm text-zinc-600 leading-relaxed max-w-md">${escapeHtml(p.subtitle || (p.description ? p.description.substring(0, 110) + '...' : ''))}</p>
                 </div>
-                <div class="work-card-content">
-                  <div class="work-card-category">
-                    ${escapeHtml(p.category || 'Featured Work')}
+                <div class="lg:col-span-3">
+                  <div class="aspect-[16/9] w-full overflow-hidden border border-zinc-300/80 bg-zinc-100">
+                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
                   </div>
-                  <h3 class="work-card-title">${escapeHtml(p.title)}</h3>
-                  <p class="work-card-desc">${escapeHtml(p.subtitle || p.description.substring(0, 85) + '...')}</p>
                 </div>
-                <div class="work-actions">
-                  <button class="btn-work-live" data-project="${key}">Details</button>
-                  ${p.live_url ? `<a href="${escapeHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>` : ''}
+                <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-3">
+                  <button class="btn-work-live inline-flex items-center gap-2 bg-zinc-900 text-white hover:bg-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em]" data-project="${key}">Case Details +</button>
+                  ${p.live_url ? `<a href="${escapeHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-zinc-300/80 bg-white hover:border-[#FF5500] hover:text-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em] text-zinc-900">Visit Site ↗</a>` : ''}
                 </div>
               `;
-              worksGrid.appendChild(card);
+              worksGrid.appendChild(row);
             });
             bindProjectDetailButtons();
           }
@@ -494,14 +503,18 @@ document.addEventListener('DOMContentLoaded', () => {
           const skillsGrid = document.querySelector('.skills-grid');
           if (skillsGrid) {
             skillsGrid.innerHTML = '';
-            skillData.skills.forEach(s => {
+            skillData.skills.forEach((s, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
               const item = document.createElement('div');
-              item.className = 'skill-item';
+              item.className = 'skill-item group border-r border-b border-zinc-300/80 p-6 sm:p-7 flex flex-col justify-between gap-6 bg-white/40 hover:bg-white transition-colors';
               item.innerHTML = `
-                <div class="skill-icon-box">
-                  ${s.icon_svg || '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>'}
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-zinc-400">${num}</span>
+                  <div class="w-6 h-6 text-zinc-900 group-hover:text-[#FF5500] transition-colors [&>svg]:w-full [&>svg]:h-full [&>svg]:fill-current">
+                    ${s.icon_svg || '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>'}
+                  </div>
                 </div>
-                <span class="skill-name">${escapeHtml(s.name)}</span>
+                <span class="font-display text-2xl uppercase tracking-wide text-zinc-900">${escapeHtml(s.name)}</span>
               `;
               skillsGrid.appendChild(item);
             });
@@ -522,19 +535,24 @@ document.addEventListener('DOMContentLoaded', () => {
               dynamicBlogsMap[key] = b;
 
               const article = document.createElement('article');
-              article.className = 'blog-card';
+              article.className = 'blog-card group cursor-pointer p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white/40 hover:bg-white transition-colors';
               article.setAttribute('data-blog', key);
               article.innerHTML = `
-                <img src="${escapeHtml(b.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(b.title)}" class="blog-card-img" onerror="this.src='assets/images/blog-1.jpg'">
-                <div class="blog-card-overlay"></div>
-                <div class="blog-card-content">
-                  <h3 class="blog-card-title">${escapeHtml(b.title)}</h3>
-                  <div class="blog-card-meta">
-                    <span class="blog-card-date">${escapeHtml(b.category || 'Insights')}</span>
-                    <button class="blog-card-share" title="Share article" aria-label="Share article">
-                      <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+                <div>
+                  <div class="flex items-center justify-between gap-4 mb-5 font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500">
+                    <span class="text-[#FF5500]">${escapeHtml(b.category || 'Insights')}</span>
+                    <button class="blog-card-share w-8 h-8 border border-zinc-300/80 inline-flex items-center justify-center hover:border-[#FF5500] hover:text-[#FF5500] transition-colors" title="Share article" aria-label="Share article">
+                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
                     </button>
                   </div>
+                  <div class="aspect-[16/9] w-full overflow-hidden border border-zinc-200 mb-5 bg-zinc-100">
+                    <img src="${escapeHtml(b.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" onerror="this.src='assets/images/blog-1.jpg'">
+                  </div>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-[#FF5500] transition-colors leading-snug">${escapeHtml(b.title)}</h3>
+                </div>
+                <div class="pt-4 border-t border-zinc-200 flex items-center justify-between font-mono text-xs uppercase tracking-[0.1em] text-zinc-900">
+                  <span>Read Case Study</span>
+                  <span class="text-[#FF5500] group-hover:translate-x-1 transition-transform">→</span>
                 </div>
               `;
               blogGrid.appendChild(article);
@@ -627,7 +645,51 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 10. VISITOR & PROJECT ANALYTICS LOGGING
+  // 10. PROJECT CATEGORY FILTERING & COPY EMAIL
+  // ==========================================================================
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      filterButtons.forEach((b) => {
+        b.classList.remove('active', 'bg-zinc-900', 'text-white', 'border-zinc-900');
+        b.classList.add('border-zinc-300', 'text-zinc-700');
+      });
+      btn.classList.add('active', 'bg-zinc-900', 'text-white', 'border-zinc-900');
+      btn.classList.remove('border-zinc-300', 'text-zinc-700');
+
+      projectCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        card.style.display = (filter === 'all' || category === filter) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = copyEmailBtn.getAttribute('data-email');
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyEmailBtn.textContent;
+        copyEmailBtn.textContent = 'Copied ✓';
+        copyEmailBtn.classList.add('border-[#FF5500]', 'text-[#FF5500]');
+        showToast(`Copied ${email} to clipboard`, '📋');
+        setTimeout(() => {
+          copyEmailBtn.textContent = original;
+          copyEmailBtn.classList.remove('border-[#FF5500]', 'text-[#FF5500]');
+        }, 2000);
+      } catch (err) {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+
+  // ==========================================================================
+  // 11. VISITOR & PROJECT ANALYTICS LOGGING
   // ==========================================================================
   function logEvent(eventType, targetName = '') {
     try {
@@ -649,11 +711,85 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Track CV views
-  if (resumeModalBtn) {
-    resumeModalBtn.addEventListener('click', () => {
-      logEvent('cv_view', 'Curriculum Vitae Modal');
-    });
+  // ==========================================================================
+  // 12. HERO TYPEWRITER, SCROLL REVEAL & SCROLL PROGRESS
+  // ==========================================================================
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // A. Typewriter Effect in Hero Bio
+  const typewriterEl = document.getElementById('heroTypewriter');
+  if (typewriterEl && !prefersReducedMotion) {
+    const phrases = [
+      'high-craft interfaces,',
+      'data science solutions,',
+      'ML & OCR pipelines,',
+      'scalable intelligent products,'
+    ];
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let isDeleting = true;
+
+    const tickTypewriter = () => {
+      const current = phrases[phraseIdx];
+      if (isDeleting) {
+        charIdx--;
+        typewriterEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(tickTypewriter, 320);
+        } else {
+          setTimeout(tickTypewriter, 32);
+        }
+      } else {
+        charIdx++;
+        typewriterEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(tickTypewriter, 2000);
+        } else {
+          setTimeout(tickTypewriter, 58);
+        }
+      }
+    };
+
+    setTimeout(tickTypewriter, 2200);
+  }
+
+  // B. Scroll-Triggered Editorial Reveals
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length > 0) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      revealEls.forEach((el, idx) => {
+        if (el.classList.contains('project-card')) {
+          el.style.transitionDelay = `${(idx % 2) * 80}ms`;
+        }
+        revealObserver.observe(el);
+      });
+    }
+  }
+
+  // C. Top Scroll Progress Hairline
+  const scrollProgress = document.getElementById('scrollProgress');
+  if (scrollProgress) {
+    const updateScrollProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = `${pct.toFixed(2)}%`;
+    };
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
   }
 
 });

@@ -1,0 +1,79 @@
+datasource db {
+  provider = "postgresql"
+}
+
+model Contact {
+  id         Int       @id @default(autoincrement())
+  name       String
+  email      String
+  phone      String?
+  message    String
+  createdAt  DateTime? @default(now()) @map("created_at") @db.Timestamp(3)
+  isRead     Int?      @default(0) @map("is_read")
+  ipAddress  String?   @map("ip_address")
+
+  @@map("contacts")
+}
+
+model Analytics {
+  id         Int       @id @default(autoincrement())
+  eventType  String    @map("event_type")
+  targetName String?   @map("target_name")
+  timestamp  DateTime? @default(now()) @db.Timestamp(3)
+  ipAddress  String?   @map("ip_address")
+  userAgent  String?   @map("user_agent")
+
+  @@map("analytics")
+}
+
+model Project {
+  id          Int       @id @default(autoincrement())
+  title       String
+  subtitle    String?
+  category    String?
+  description String
+  liveUrl     String?   @map("live_url")
+  techStack   String?   @map("tech_stack")
+  imageUrl    String?   @map("image_url")
+  sortOrder   Int?      @default(0) @map("sort_order")
+  createdAt   DateTime? @default(now()) @map("created_at") @db.Timestamp(3)
+
+  @@map("projects")
+}
+
+model Skill {
+  id        Int     @id @default(autoincrement())
+  name      String
+  category  String?
+  iconSvg   String? @map("icon_svg")
+  sortOrder Int?    @default(0) @map("sort_order")
+
+  @@map("skills")
+}
+
+model Blog {
+  id        Int       @id @default(autoincrement())
+  title     String
+  category  String?
+  readTime  String?   @map("read_time")
+  dateStr   String?   @map("date_str")
+  imageUrl  String?   @map("image_url")
+  content   String
+  createdAt DateTime? @default(now()) @map("created_at") @db.Timestamp(3)
+
+  @@map("blogs")
+}
+
+model Profile {
+  id         Int     @id @default(autoincrement())
+  fullName   String  @map("full_name")
+  title      String
+  bioShort   String? @map("bio_short")
+  bioLong    String? @map("bio_long")
+  email      String?
+  phone      String?
+  location   String?
+  statusText String? @map("status_text")
+
+  @@map("profile")
+}

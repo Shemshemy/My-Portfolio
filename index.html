@@ -1,578 +1,904 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dennis Shem Limo — Data Analyst • Python Developer • Data Science</title>
-  <meta name="description" content="Portfolio of Dennis Shem O. Limo — Versatile Data Analyst, Python Developer, and Data Scientist based in Nairobi, Kenya (Remote-Ready). Expert in ML, OCR pipelines, data visualization, and full-stack software.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dennis Shem — UI/UX Developer, Data Scientist &amp; Product Designer</title>
+  <meta name="description" content="Portfolio of Dennis Shem — Data Scientist, Full-Stack Developer, and UI/UX Designer building high-craft interfaces, ML pipelines, and scalable web products." />
   <link rel="icon" type="image/png" href="assets/images/cube-orange.png">
 
   <!-- Open Graph / LinkedIn / WhatsApp / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Dennis Shem Limo — Data Analyst • Python Developer • Data Science">
-  <meta property="og:description" content="Portfolio of Dennis Shem O. Limo — Versatile Data Analyst, Python Developer, and Data Scientist based in Nairobi, Kenya (Remote-Ready). Expert in ML, OCR pipelines, data visualization, and full-stack software.">
+  <meta property="og:title" content="Dennis Shem — UI/UX Developer, Data Scientist &amp; Product Designer">
+  <meta property="og:description" content="Portfolio of Dennis Shem — Data Scientist, Full-Stack Developer, and UI/UX Designer building high-craft interfaces, ML pipelines, and scalable web products.">
   <meta property="og:image" content="assets/images/portrait-dennis.jpg">
 
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dennis Shem Limo — Data Analyst • Python Developer • Data Science">
-  <meta name="twitter:description" content="Portfolio of Dennis Shem O. Limo — Versatile Data Analyst, Python Developer, and Data Scientist based in Nairobi, Kenya (Remote-Ready).">
-  <meta name="twitter:image" content="assets/images/portrait-dennis.jpg">
-
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/editorial-redesign.css">
+  <style>
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .footer-mega-text {
+      font-size: clamp(4rem, 17.5vw, 19rem);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+    }
+    .blueprint-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(212, 212, 216, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 212, 216, 0.35) 1px, transparent 1px);
+    }
+  </style>
 </head>
-<body>
+<body class="font-sans bg-[#F4F4F5] text-zinc-900 antialiased selection:bg-[#FF5500] selection:text-white">
+  <div id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- MAIN WRAPPER -->
-  <div class="portfolio-wrapper">
-    <!-- Floating Background Decorative 3D Assets (Bound to Wrapper) -->
-    <div class="decorations-layer" aria-hidden="true">
-      <div class="floating-asset cube-top-right" data-parallax-speed="25" data-parallax-rotate="10">
-        <img src="assets/images/cube-orange.png" alt="" loading="lazy">
+  <!-- =====================================================================
+       SECTION 1: HERO (100dvh Locked)
+  ====================================================================== -->
+  <section id="top" class="relative h-[100dvh] w-full overflow-hidden editorial-canvas px-5 sm:px-10 lg:px-14 border-b border-zinc-300/80">
+
+    <!-- Layer 0: Architectural Data Science & ML Backdrop -->
+    <svg class="pointer-events-none absolute inset-0 h-full w-full z-0 opacity-[0.26]" viewBox="0 0 1440 810" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#D4D4D8" stroke-width="0.75">
+        <line x1="0" y1="270" x2="1440" y2="270" stroke-dasharray="4 6" />
+        <line x1="0" y1="540" x2="1440" y2="540" stroke-dasharray="4 6" />
+        <line x1="360" y1="60" x2="360" y2="810" stroke-dasharray="4 6" />
+        <line x1="1080" y1="60" x2="1080" y2="810" stroke-dasharray="4 6" />
+      </g>
+
+      <!-- Upper-Left: Gaussian Bell Curve -->
+      <g transform="translate(55, 115)">
+        <line x1="0" y1="95" x2="220" y2="95" stroke="#A1A1AA" stroke-width="1" />
+        <line x1="110" y1="10" x2="110" y2="102" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="2 2" />
+        <line x1="75" y1="45" x2="75" y2="100" stroke="#D4D4D8" stroke-width="0.75" />
+        <line x1="145" y1="45" x2="145" y2="100" stroke="#D4D4D8" stroke-width="0.75" />
+        <path d="M75 95 L75 48 C90 22, 100 14, 110 14 C120 14, 130 22, 145 48 L145 95 Z" fill="#FF5500" fill-opacity="0.12" />
+        <path d="M5 94 C45 93, 62 72, 75 48 C90 22, 100 14, 110 14 C120 14, 130 22, 145 48 C158 72, 175 93, 215 94" stroke="#FF5500" stroke-width="1.5" fill="none" />
+        <text x="115" y="22" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">μ = 0.0, σ² = 1</text>
+      </g>
+
+      <!-- Mid-Left: 4-Layer Neural Network -->
+      <g transform="translate(45, 310)">
+        <g stroke="#A1A1AA" stroke-width="0.9">
+          <line x1="20" y1="30" x2="120" y2="10" /><line x1="20" y1="30" x2="120" y2="55" /><line x1="20" y1="30" x2="120" y2="100" /><line x1="20" y1="30" x2="120" y2="145" />
+          <line x1="20" y1="80" x2="120" y2="10" /><line x1="20" y1="80" x2="120" y2="55" /><line x1="20" y1="80" x2="120" y2="100" /><line x1="20" y1="80" x2="120" y2="145" />
+          <line x1="20" y1="130" x2="120" y2="10" /><line x1="20" y1="130" x2="120" y2="55" /><line x1="20" y1="130" x2="120" y2="100" /><line x1="20" y1="130" x2="120" y2="145" />
+          <line x1="120" y1="10" x2="220" y2="30" /><line x1="120" y1="10" x2="220" y2="80" /><line x1="120" y1="10" x2="220" y2="130" />
+          <line x1="120" y1="55" x2="220" y2="30" /><line x1="120" y1="55" x2="220" y2="80" /><line x1="120" y1="55" x2="220" y2="130" />
+          <line x1="120" y1="100" x2="220" y2="30" /><line x1="120" y1="100" x2="220" y2="80" /><line x1="120" y1="100" x2="220" y2="130" />
+          <line x1="120" y1="145" x2="220" y2="30" /><line x1="120" y1="145" x2="220" y2="80" /><line x1="120" y1="145" x2="220" y2="130" />
+          <line x1="220" y1="30" x2="305" y2="80" stroke="#FF5500" stroke-width="1.2" />
+          <line x1="220" y1="80" x2="305" y2="80" stroke="#FF5500" stroke-width="1.2" />
+          <line x1="220" y1="130" x2="305" y2="80" />
+        </g>
+        <g fill="#FAFAFA" stroke="#71717A" stroke-width="1.5">
+          <circle cx="20" cy="30" r="6" /><circle cx="20" cy="80" r="6" /><circle cx="20" cy="130" r="6" />
+          <circle cx="120" cy="10" r="6" /><circle cx="120" cy="55" r="6" /><circle cx="120" cy="100" r="6" /><circle cx="120" cy="145" r="6" />
+          <circle cx="220" cy="30" r="6" stroke="#FF5500" /><circle cx="220" cy="80" r="6" stroke="#FF5500" /><circle cx="220" cy="130" r="6" />
+          <circle cx="305" cy="80" r="8" fill="#FF5500" fill-opacity="0.18" stroke="#FF5500" class="svg-pulse-node" />
+        </g>
+        <text x="275" y="64" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">ŷ = σ(Wx+b)</text>
+      </g>
+
+      <!-- Bottom-Left: Linear Regression + Confidence Band -->
+      <g transform="translate(345, 585)">
+        <g stroke="#A1A1AA" stroke-width="0.9">
+          <path d="M0 25 H155 M0 55 H155 M0 85 H155 M0 115 H155" stroke-dasharray="2 2"/>
+          <path d="M25 5 V135 M65 5 V135 M105 5 V135 M145 5 V135" stroke-dasharray="2 2"/>
+        </g>
+        <polygon points="5,122 150,42 150,14 5,102" fill="#FF5500" fill-opacity="0.1" />
+        <line x1="5" y1="112" x2="150" y2="28" stroke="#FF5500" stroke-width="1.75" />
+        <g fill="#FF5500">
+          <circle cx="18" cy="108" r="3" /><circle cx="34" cy="92" r="3" /><circle cx="48" cy="98" r="3" />
+          <circle cx="66" cy="74" r="3" /><circle cx="82" cy="78" r="3" /><circle cx="96" cy="56" r="3" />
+          <circle cx="114" cy="52" r="3" /><circle cx="128" cy="36" r="3" /><circle cx="144" cy="26" r="3" />
+        </g>
+        <text x="6" y="16" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">R² = 0.94</text>
+      </g>
+
+      <!-- Upper-Right: 4x4 Correlation Matrix Heatmap -->
+      <g transform="translate(1195, 110)">
+        <text x="0" y="-8" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">CORR_MATRIX [4×4]</text>
+        <g stroke="#A1A1AA" stroke-width="0.75">
+          <rect x="0" y="0" width="32" height="32" fill="#FF5500" fill-opacity="0.55" />
+          <rect x="32" y="0" width="32" height="32" fill="#FF5500" fill-opacity="0.15" />
+          <rect x="64" y="0" width="32" height="32" fill="#FF5500" fill-opacity="0.06" />
+          <rect x="96" y="0" width="32" height="32" fill="#FF5500" fill-opacity="0.22" />
+          <rect x="0" y="32" width="32" height="32" fill="#FF5500" fill-opacity="0.15" />
+          <rect x="32" y="32" width="32" height="32" fill="#FF5500" fill-opacity="0.65" />
+          <rect x="64" y="32" width="32" height="32" fill="#FF5500" fill-opacity="0.28" />
+          <rect x="96" y="32" width="32" height="32" fill="#FF5500" fill-opacity="0.08" />
+          <rect x="0" y="64" width="32" height="32" fill="#FF5500" fill-opacity="0.06" />
+          <rect x="32" y="64" width="32" height="32" fill="#FF5500" fill-opacity="0.28" />
+          <rect x="64" y="64" width="32" height="32" fill="#FF5500" fill-opacity="0.6" />
+          <rect x="96" y="64" width="32" height="32" fill="#FF5500" fill-opacity="0.18" />
+          <rect x="0" y="96" width="32" height="32" fill="#FF5500" fill-opacity="0.22" />
+          <rect x="32" y="96" width="32" height="32" fill="#FF5500" fill-opacity="0.08" />
+          <rect x="64" y="96" width="32" height="32" fill="#FF5500" fill-opacity="0.18" />
+          <rect x="96" y="96" width="32" height="32" fill="#FF5500" fill-opacity="0.7" />
+        </g>
+      </g>
+
+      <!-- Mid-Right: ROC / AUC Curve & Feature Importance -->
+      <g transform="translate(1155, 315)">
+        <path d="M15 10 V125 H140" stroke="#71717A" stroke-width="1.1" />
+        <line x1="15" y1="125" x2="140" y2="10" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="3 3" />
+        <path d="M15 125 C17 55, 32 18, 140 10 L140 125 Z" fill="#FF5500" fill-opacity="0.1" />
+        <path d="M15 125 C17 55, 32 18, 140 10" stroke="#FF5500" stroke-width="1.75" fill="none" />
+        <text x="58" y="88" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="9">AUC = 0.97</text>
+        <g transform="translate(15, 145)">
+          <rect x="0" y="0" width="110" height="5" fill="#FF5500" fill-opacity="0.65" />
+          <rect x="0" y="10" width="84" height="5" fill="#FF5500" fill-opacity="0.45" />
+          <rect x="0" y="20" width="62" height="5" fill="#71717A" fill-opacity="0.4" />
+          <rect x="0" y="30" width="38" height="5" fill="#71717A" fill-opacity="0.25" />
+        </g>
+      </g>
+
+      <!-- Bottom-Right: Time-Series Forecast -->
+      <g transform="translate(945, 575)">
+        <path d="M0 110 H155 M20 15 V125" stroke="#A1A1AA" stroke-width="1" />
+        <polygon points="95,55 150,25 150,62 95,55" fill="#FF5500" fill-opacity="0.14" />
+        <polyline points="20,95 38,82 52,88 68,64 82,70 95,55" stroke="#71717A" stroke-width="1.5" fill="none" />
+        <line x1="95" y1="55" x2="150" y2="43" stroke="#FF5500" stroke-width="1.75" stroke-dasharray="3 2" />
+        <circle cx="95" cy="55" r="3.5" fill="#FF5500" class="svg-pulse-node" />
+      </g>
+    </svg>
+
+    <!-- Top Micro-Navigation Bar -->
+    <header class="relative z-30 pt-5 sm:pt-6 flex items-center justify-between gap-4 border-b border-zinc-300/80 pb-3.5 text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-zinc-800">
+      <span class="truncate pr-4">Senior UI/UX Developer, Data Scientist &amp; Product Designer</span>
+      <nav class="hidden md:flex items-center gap-7 text-zinc-500" aria-label="Main navigation">
+        <a href="#work" class="hover:text-zinc-900 transition-colors">Work</a>
+        <a href="#capabilities" class="hover:text-zinc-900 transition-colors">Capabilities</a>
+        <a href="#about" class="hover:text-zinc-900 transition-colors">About</a>
+      </nav>
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#contact" class="group inline-flex items-center gap-2 shrink-0 hover:text-[#FF5500] transition-colors">
+          <span>Available for Projects</span>
+          <span class="text-base leading-none font-normal transition-transform duration-200 group-hover:rotate-90">+</span>
+        </a>
+        <button id="menuToggle" type="button" class="md:hidden inline-flex flex-col justify-center items-center w-8 h-8 border border-zinc-300/80 bg-white/80 gap-1.5" aria-label="Open navigation menu">
+          <span class="block w-4 h-[1.5px] bg-zinc-900"></span>
+          <span class="block w-4 h-[1.5px] bg-zinc-900"></span>
+        </button>
       </div>
-      <div class="floating-asset cube-hero-bottom-left" data-parallax-speed="-20" data-parallax-rotate="-8">
-        <img src="assets/images/cube-orange.png" alt="" loading="lazy">
-      </div>
-      <div class="floating-asset cube-hero-bottom-mid" data-parallax-speed="-12" data-parallax-rotate="6">
-        <img src="assets/images/cube-orange.png" alt="" loading="lazy">
-      </div>
-      <div class="floating-asset cube-footer-bottom-1" data-parallax-speed="18" data-parallax-rotate="8">
-        <img src="assets/images/cube-orange.png" alt="" loading="lazy">
-      </div>
-      <div class="floating-asset cube-footer-bottom-2" data-parallax-speed="-14" data-parallax-rotate="-12">
-        <img src="assets/images/cube-orange.png" alt="" loading="lazy">
-      </div>
+    </header>
+
+    <!-- Layer 1: Oversized Background Display Type -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-x-0 top-16 sm:top-20 lg:top-24 z-10 flex justify-center px-5 sm:px-10 lg:px-14">
+      <h1 class="font-display hero-mega-text uppercase text-[#FF5500] text-center w-full">
+        PORTFOLIO
+      </h1>
     </div>
 
-    <!-- SIGNATURE GLOWING RIM CARD CONTAINER -->
-    <main class="portfolio-card-container">
-      <div class="portfolio-inner">
+    <!-- Layer 2: Center Cutout Portrait -->
+    <div class="pointer-events-none select-none absolute -bottom-[7vh] sm:-bottom-[10vh] lg:-bottom-[13vh] left-1/2 -translate-x-1/2 z-20 flex items-end justify-center w-full">
+      <img
+        src="assets/images/dennis-portrait.png"
+        alt="Dennis — UI/UX Developer and Data Scientist"
+        class="h-[78vh] sm:h-[92vh] lg:h-[108vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_16px_32px_rgba(0,0,0,0.08)]"
+      />
+    </div>
 
-        <!-- ================================================================
-             1. HEADER
-             ================================================================ -->
-        <header class="site-header">
-          <!-- Brand mark -->
-          <a href="#" class="site-logo">
-            <img src="assets/images/New%20order/Logos/Logowhite.png" alt="Dennis Data &amp; Design logo">
+    <!-- Layer 3A: Left Bio Column -->
+    <div class="absolute bottom-6 sm:bottom-9 lg:bottom-11 left-5 sm:left-10 lg:left-14 z-30 max-w-[260px] bg-white/75 sm:bg-transparent backdrop-blur-sm sm:backdrop-blur-none p-3 sm:p-0 rounded-lg">
+      <p class="font-display text-xl sm:text-2xl lg:text-3xl text-zinc-900 tracking-wide leading-none mb-1">
+        Hello, I’m
+      </p>
+      <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase text-zinc-900 leading-[0.88] tracking-tight mb-2.5 sm:mb-3.5">
+        DENNIS
+      </h2>
+      <p class="text-xs sm:text-sm leading-relaxed text-zinc-700 sm:text-zinc-600 min-h-[2.75rem]">
+        I build <span id="heroTypewriter" class="text-zinc-900 font-semibold">high-craft interfaces,</span><span class="typewriter-cursor" aria-hidden="true">|</span>
+        <span class="block text-zinc-500 mt-0.5">engineered with data &amp; code.</span>
+      </p>
+    </div>
+
+    <!-- Layer 3B: Right Disciplines Column -->
+    <div class="hidden sm:block absolute bottom-6 sm:bottom-9 lg:bottom-11 right-5 sm:right-10 lg:right-14 z-30 w-full max-w-[220px] lg:max-w-[240px]">
+      <ul class="w-full divide-y divide-zinc-300/80 border-t border-b border-zinc-300/80">
+        <li class="py-2.5 lg:py-3 flex items-center justify-end">
+          <a href="#capabilities" class="font-display text-2xl lg:text-3xl tracking-wide uppercase text-zinc-900 hover:text-[#FF5500] transition-colors">
+            UI/UX
           </a>
+        </li>
+        <li class="py-2.5 lg:py-3 flex items-center justify-end gap-2.5">
+          <svg class="w-5 h-5 text-[#FF5500] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" />
+            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" />
+          </svg>
+          <a href="#work" class="font-display text-2xl lg:text-3xl tracking-wide uppercase text-[#FF5500]">
+            DATA SCIENCE
+          </a>
+        </li>
+        <li class="py-2.5 lg:py-3 flex items-center justify-end">
+          <a href="#work" class="font-display text-2xl lg:text-3xl tracking-wide uppercase text-zinc-900 hover:text-[#FF5500] transition-colors">
+            CODE
+          </a>
+        </li>
+      </ul>
+    </div>
 
-          <nav class="site-nav" aria-label="Main navigation">
-            <a href="#works">Work</a>
-            <a href="#about">About</a>
-            <a href="#skills">Services</a>
-            <a href="#quote">Contact</a>
-          </nav>
+  </section>
 
-          <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
-            <span class="menu-line"></span>
-            <span class="menu-line"></span>
+  <!-- =====================================================================
+       SECTION 2: SELECTED WORK (Editorial Case Study Grid)
+  ====================================================================== -->
+  <section id="work" class="py-20 sm:py-28 px-5 sm:px-10 lg:px-14 bg-white border-b border-zinc-300/80">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Section Header + Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-300/80" data-reveal>
+        <div>
+          <p class="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF5500] mb-2">
+            01 // SELECTED SYSTEMS &amp; MODELS
+          </p>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-zinc-900 leading-[0.9]">
+            WORK THAT SHIPS
+          </h2>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="flex flex-wrap items-center gap-2" id="project-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 text-xs font-mono-tech uppercase tracking-wider border border-zinc-900 bg-zinc-900 text-white transition-colors">
+            All (06)
           </button>
-        </header>
+          <button data-filter="data" class="filter-btn px-4 py-2 text-xs font-mono-tech uppercase tracking-wider border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition-colors">
+            Data &amp; ML
+          </button>
+          <button data-filter="systems" class="filter-btn px-4 py-2 text-xs font-mono-tech uppercase tracking-wider border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition-colors">
+            Full-Stack &amp; UI/UX
+          </button>
+        </div>
+      </div>
 
-        <!-- ================================================================
-             2. HERO SECTION
-             ================================================================ -->
-        <section class="hero-section" id="hero">
-          <!-- Left Social Sidebar (Inside Hero) -->
-          <aside class="hero-social-sidebar" aria-label="Social media links">
-            <!-- LinkedIn -->
-            <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn" title="LinkedIn Profile">
-              <svg viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 mt-12" id="projects-grid">
+
+        <!-- Project 01: iGaming Player Churn Engine -->
+        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>PIPELINE // TEMPORAL_CHURN_V2</span>
+                <span class="text-[#FF5500]">LIGHTGBM + DUCKDB</span>
+              </div>
+              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
+                <path d="M0 85 H400 M0 50 H400 M0 15 H400" stroke="#27272A" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M10 82 C60 80, 95 68, 140 52 C185 36, 230 22, 290 18 C335 15, 365 14, 390 12" stroke="#FF5500" stroke-width="2.5" fill="none" />
+                <path d="M10 82 C60 80, 95 68, 140 52 C185 36, 230 22, 290 18 C335 15, 365 14, 390 12 L390 95 L10 95 Z" fill="#FF5500" fill-opacity="0.14" />
+                <circle cx="140" cy="52" r="4" fill="#FF5500" />
+                <circle cx="290" cy="18" r="4" fill="#FF5500" />
+                <text x="148" y="48" fill="#E4E4E7" font-family="JetBrains Mono, monospace" font-size="9">t-14d window</text>
+                <text x="298" y="28" fill="#FF5500" font-family="JetBrains Mono, monospace" font-size="9">Retention Signal</text>
               </svg>
-            </a>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>LEAKAGE-FREE FEATURE WINDOWS</span>
+                <span>01 / 06</span>
+              </div>
+            </div>
 
-            <!-- GitHub -->
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub" title="GitHub Code">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </a>
-
-            <!-- Email -->
-            <a href="mailto:shemdennis5@gmail.com" class="social-icon-link" aria-label="Email" title="shemdennis5@gmail.com">
-              <svg viewBox="0 0 24 24">
-                <path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l9.518 7.714 9.518-7.714v11.817h-19.036z"/>
-              </svg>
-            </a>
-
-            <!-- Phone / WhatsApp -->
-            <a href="tel:+254721877088" class="social-icon-link" aria-label="Phone" title="+254 721 877 088">
-              <svg viewBox="0 0 24 24">
-                <path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.4-1.1-.6-2.3-.6-3.5 0-.6-.4-1-1-1h-3.5c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/>
-              </svg>
-            </a>
-          </aside>
-
-          <!-- Vertical Scroll Down Indicator (Inside Hero) -->
-          <div class="hero-scroll-indicator" id="scrollIndicator" role="button" tabindex="0" title="Scroll down to About section">
-            <span>&lt;</span> scroll down
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>Machine Learning Engineering</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                iGaming Player Churn Engine
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                End-to-end predictive churn pipeline engineered with user-relative temporal observation windows in DuckDB and LightGBM to eliminate target leakage and surface actionable player retention cohorts.
+              </p>
+            </div>
           </div>
-          <!-- Floating dark cube & sunglasses emoji inside hero bounds -->
-          <div class="floating-asset cube-hero-dark" data-parallax-speed="-10">
-            <img src="assets/images/cube-orange.png" alt="Geometric Shape">
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">DuckDB</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">LightGBM</span>
+            </div>
+            <a href="https://github.com/Shemshemy/churning" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0">
+              <span>Source</span>
+              <span>↗</span>
+            </a>
           </div>
-          <div class="floating-asset emoji-hero-top" data-parallax-speed="18" data-parallax-rotate="-12">
-            <img src="assets/images/cool-emoji.png" alt="3D Cool Emoji">
+        </article>
+
+        <!-- Project 02: OrbitIQ -->
+        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>EDTECH // ORBITIQ CAREER ENGINE</span>
+                <span class="text-[#FF5500] font-semibold">OCR + PYTHON</span>
+              </div>
+              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono-tech text-[10px] uppercase text-zinc-500">SLIP_OCR → CLUSTER_SCORE</span>
+                  <span class="font-mono-tech text-[10px] font-semibold text-zinc-900">PDF REPORT</span>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[88%] bg-[#FF5500]"></div></div>
+                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[74%] bg-zinc-800"></div></div>
+                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[62%] bg-zinc-400"></div></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>PYTHON + OCR + RENDER</span>
+                <span>02 / 06</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>Applied AI &amp; Web Platform</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                OrbitIQ Placement &amp; Pathway Advisor
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                Extracts grades directly from student KCSE result slips via automated OCR, computes KUCCPS university cluster eligibility, and compiles downloadable PDF career roadmaps.
+              </p>
+            </div>
           </div>
 
-          <!-- Hero Left Content -->
-          <div class="hero-content">
-            <div class="hero-subtitle">Available for data &amp; software projects</div>
-            <h1 class="hero-title">
-              CREATE
-            </h1>
-            <p class="hero-desc" id="heroDesc">
-              Data tools that clarify.<br>Software that moves work forward.
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">OCR</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Render</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="orbitiq">Details +</button>
+              <a href="https://orbitiq-cic0.onrender.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
+                <span>Live Demo</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03: Autonomous Data Anomaly Agent -->
+        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>AGENTIC_QA // ANOMALY_REMEDIATION</span>
+                <span class="text-[#FF5500]">LANGGRAPH + ISOLATION FOREST</span>
+              </div>
+              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
+                <line x1="65" y1="50" x2="165" y2="50" stroke="#52525B" stroke-width="1.5" />
+                <line x1="165" y1="50" x2="265" y2="28" stroke="#FF5500" stroke-width="1.5" />
+                <line x1="165" y1="50" x2="265" y2="72" stroke="#52525B" stroke-width="1.5" />
+                <line x1="265" y1="28" x2="350" y2="50" stroke="#FF5500" stroke-width="1.5" />
+                <line x1="265" y1="72" x2="350" y2="50" stroke="#52525B" stroke-width="1.5" />
+                <rect x="20" y="34" width="75" height="32" fill="#18181B" stroke="#71717A" />
+                <text x="57" y="54" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono, monospace" font-size="9">INGEST</text>
+                <rect x="130" y="34" width="85" height="32" fill="#18181B" stroke="#FF5500" />
+                <text x="172" y="54" text-anchor="middle" fill="#FF5500" font-family="JetBrains Mono, monospace" font-size="9">DETECT</text>
+                <rect x="240" y="14" width="75" height="28" fill="#FF5500" fill-opacity="0.18" stroke="#FF5500" />
+                <text x="277" y="32" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9">REMEDIATE</text>
+                <rect x="240" y="58" width="75" height="28" fill="#18181B" stroke="#52525B" />
+                <text x="277" y="76" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="9">QUARANTINE</text>
+              </svg>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>AUTONOMOUS DATA INTEGRITY</span>
+                <span>03 / 06</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>AI Agents &amp; Data Engineering</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                Autonomous Data Anomaly Agent
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                Stateful LangGraph workflow combining DuckDB analytical queries with Isolation Forest outlier detection to flag, explain, and automatically remediate corrupt transaction records before downstream ingestion.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">LangGraph</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Scikit-Learn</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">DuckDB</span>
+            </div>
+            <a href="https://github.com/Shemshemy" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0">
+              <span>GitHub</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 04: Business Loan Application Platform -->
+        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>SAAS // MICROFINANCE WORKFLOW</span>
+                <span class="text-zinc-900 font-semibold">RBAC + AUDIT LOGS</span>
+              </div>
+              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5">
+                <div class="flex items-center justify-between border-b border-zinc-100 pb-2 mb-2.5">
+                  <span class="font-display text-sm tracking-wider uppercase text-zinc-900">LOAN ENGINE</span>
+                  <span class="px-2 py-0.5 bg-[#FF5500]/10 text-[#FF5500] font-mono-tech text-[10px]">ZERO-TRUST RBAC</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-8 bg-zinc-800"></span></div>
+                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-10 bg-[#FF5500]"></span></div>
+                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-7 bg-zinc-800"></span></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>PYTHON + SESSION SECURITY</span>
+                <span>04 / 06</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>Commercial SaaS &amp; Security</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                Business Loan Application Platform
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                Secure microfinance loan management system with granular role-based access control (RBAC), audit-ready approval tracking, and strict session termination protocols.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">RBAC</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Audit Logs</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="loan">Details +</button>
+              <a href="https://menace.pythonanywhere.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
+                <span>Live Site</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 05: Dengue Fever Clinical Analytics -->
+        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>HEALTHCARE // LONGITUDINAL_STUDY</span>
+                <span class="text-[#FF5500]">PANDAS + POWER BI</span>
+              </div>
+              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
+                <polyline points="15,75 55,62 95,68 135,48 175,54 215,35 255,40" stroke="#A1A1AA" stroke-width="2" fill="none" />
+                <polygon points="255,40 385,18 385,54 255,40" fill="#FF5500" fill-opacity="0.18" />
+                <line x1="255" y1="40" x2="385" y2="34" stroke="#FF5500" stroke-width="2.5" stroke-dasharray="4 3" />
+                <circle cx="255" cy="40" r="4.5" fill="#FF5500" />
+              </svg>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
+                <span>1-YEAR CLINICAL SURVEILLANCE</span>
+                <span>05 / 06</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>Healthcare Data Analytics</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                Dengue Fever Clinical Analytics
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                1-year longitudinal clinical data analysis tracking dengue fever infection trends, seasonal peaks, and patient risk cohorts via Python and Power BI dashboards.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Pandas</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Power BI</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Seaborn</span>
+            </div>
+            <button class="btn-work-live inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0" data-project="dengue">
+              <span>Case Study</span>
+              <span>+</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 06: Koitalel Samoei University Portal -->
+        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>CIVIC_UX // PORTAL ARCHITECTURE</span>
+                <span class="text-zinc-900 font-semibold">MOBILE-FIRST REDESIGN</span>
+              </div>
+              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5 flex items-center justify-between gap-3">
+                <div class="space-y-2 flex-1">
+                  <div class="h-2.5 w-24 bg-zinc-900"></div>
+                  <div class="h-2 w-full bg-zinc-200"></div>
+                  <div class="h-2 w-4/5 bg-zinc-200"></div>
+                </div>
+                <div class="px-3 py-2 bg-[#FF5500] text-white font-mono-tech text-[10px] uppercase">
+                  LIVE SYSTEM
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
+                <span>PYTHON + ADMIN CMS + UX</span>
+                <span>06 / 06</span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <div class="flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-[#FF5500] mb-2">
+                <span>Enterprise UI/UX &amp; Backend</span>
+              </div>
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
+                Koitalel Samoei University Portal
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-6">
+                Public client-facing portal and comprehensive administrative CMS built for institutional content editing, dynamic role management, and mobile-first navigation.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">Admin CMS</span>
+              <span class="px-2.5 py-1 bg-white border border-zinc-200">UX Systems</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="ksu">Details +</button>
+              <a href="https://ksu-5wmg.onrender.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
+                <span>Live Site</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: CAPABILITIES & TECHNICAL MATRIX (Mirrors Hero's 3 Pillars)
+  ====================================================================== -->
+  <section id="capabilities" class="py-20 sm:py-28 px-5 sm:px-10 lg:px-14 bg-[#F4F4F5] blueprint-grid border-b border-zinc-300/80">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="pb-10 border-b border-zinc-300/80" data-reveal>
+        <p class="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF5500] mb-2">
+          02 // CORE DISCIPLINES
+        </p>
+        <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-zinc-900 leading-[0.9]">
+          DATA MEETS DESIGN
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-zinc-300/80 border-b border-zinc-300/80 bg-white/90 backdrop-blur-sm" data-reveal>
+
+        <!-- Pillar 01: UI/UX -->
+        <div class="p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono-tech text-xs text-zinc-400">DISCIPLINE // 01</span>
+              <span class="w-2.5 h-2.5 bg-zinc-900"></span>
+            </div>
+            <h3 class="font-display text-4xl uppercase tracking-tight text-zinc-900 mb-4">
+              UI/UX &amp; Product Design
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-8">
+              Interfaces built with Swiss-grid restraint, clean typographic hierarchy, and zero visual bloat—turning dense workflows and analytical tools into effortless user experiences.
             </p>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-              <a href="#works" class="btn-primary">View work <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="pt-6 border-t border-zinc-200">
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-3">Deliverables &amp; Craft</p>
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-zinc-800">
+              <li class="flex items-center justify-between"><span>Design Systems &amp; UI Architecture</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>Interactive Prototyping &amp; Wireframing</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>Brand Identity &amp; Minimalist Web Design</span><span class="text-[#FF5500]">+</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pillar 02: Data Science (Highlighted) -->
+        <div class="p-8 sm:p-10 flex flex-col justify-between bg-zinc-950 text-white">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono-tech text-xs text-[#FF5500]">DISCIPLINE // 02</span>
+              <span class="w-2.5 h-2.5 bg-[#FF5500]"></span>
             </div>
+            <h3 class="font-display text-4xl uppercase tracking-tight text-white mb-4">
+              Data Science &amp; AI
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-300 mb-8">
+              From exploratory SQL diagnostics and leakage-free feature engineering to supervised ML models, OCR pipelines, and agentic anomaly detection that solve measurable problems.
+            </p>
           </div>
+          <div class="pt-6 border-t border-zinc-800">
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-3">Stack &amp; Modeling</p>
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-zinc-200">
+              <li class="flex items-center justify-between"><span>Python, Pandas, Polars, NumPy</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>Scikit-Learn, LightGBM, TensorFlow</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>DuckDB, Power BI, Tableau, LangGraph</span><span class="text-[#FF5500]">+</span></li>
+            </ul>
+          </div>
+        </div>
 
-          <aside class="hero-availability"><span>AVAILABLE FOR</span><strong>Freelance<br>Projects</strong></aside>
-
-          <!-- Hero Right 3D Visual -->
-          <div class="hero-visual">
-            <div class="avatar-container" data-parallax-speed="14" data-parallax-rotate="2">
-              <img src="assets/images/New%20order/Portfolio.png" alt="Dennis Shem Limo in his graduation attire" class="avatar-image" id="heroAvatarImg">
+        <!-- Pillar 03: Code -->
+        <div class="p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono-tech text-xs text-zinc-400">DISCIPLINE // 03</span>
+              <span class="w-2.5 h-2.5 bg-zinc-900"></span>
             </div>
+            <h3 class="font-display text-4xl uppercase tracking-tight text-zinc-900 mb-4">
+              Full-Stack Engineering
+            </h3>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-8">
+              Production web applications, REST APIs, and resilient cloud deployments engineered with clean relational schemas, RBAC security, and fast load budgets.
+            </p>
           </div>
-        </section>
+          <div class="pt-6 border-t border-zinc-200">
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-3">Production Stack</p>
+            <ul class="space-y-2 text-xs sm:text-sm font-medium text-zinc-800">
+              <li class="flex items-center justify-between"><span>FastAPI, Flask, Django, Node.js</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>HTML5, Tailwind CSS, JavaScript</span><span class="text-[#FF5500]">+</span></li>
+              <li class="flex items-center justify-between"><span>Docker, Linux, PostgreSQL, Render</span><span class="text-[#FF5500]">+</span></li>
+            </ul>
+          </div>
+        </div>
 
-        <!-- ================================================================
-             3. ABOUT ME SECTION
-             ================================================================ -->
-        <section class="section about-section" id="about">
-          <!-- Floating 3D cubes around About -->
-          <div class="floating-asset cube-about-top-left" data-parallax-speed="-14" data-parallax-rotate="15">
-            <img src="assets/images/cube-orange.png" alt="3D Orange Cube">
-          </div>
-          <div class="floating-asset cube-about-right" data-parallax-speed="22" data-parallax-rotate="-10">
-            <img src="assets/images/cube-orange.png" alt="3D Orange Cube">
-          </div>
-          <div class="floating-asset cube-about-dark" data-parallax-speed="-8">
-            <img src="assets/images/cube-orange.png" alt="Geometric Cube">
-          </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="about-grid">
-            <!-- Left: Dennis's Graduation Photo -->
-            <div class="about-photo-wrapper">
-              <div class="about-photo-card" id="aboutPhotoCard" title="Click to toggle Full Color & Monochrome mode">
-                <img src="assets/images/portrait-dennis.jpg" alt="Dennis Shem Limo Graduation" class="about-photo-img" id="aboutPhotoImg">
-                <div class="photo-badge">Click for Color / B&amp;W</div>
+  <!-- =====================================================================
+       SECTION 4: ABOUT, EXPERIENCE & CREDENTIALS
+  ====================================================================== -->
+  <section id="about" class="py-20 sm:py-28 px-5 sm:px-10 lg:px-14 bg-white border-b border-zinc-300/80">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+
+      <!-- Left Column: Narrative & Education -->
+      <div class="lg:col-span-5" data-reveal>
+        <p class="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF5500] mb-2">
+          03 // BACKGROUND &amp; RIGOR
+        </p>
+        <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-zinc-900 leading-[0.9] mb-6">
+          BUILT ON FIRST PRINCIPLES
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-zinc-600 mb-5">
+          I’m <strong class="text-zinc-900 font-semibold">Dennis Shem Limo</strong>, a Nairobi-based Computer Science graduate, Data Scientist, and UI/UX Developer. I bridge the gap between analytical rigor and clean visual execution—building systems that look sharp on the surface and hold up under real data underneath.
+        </p>
+        <p class="text-sm sm:text-base leading-relaxed text-zinc-600 mb-6">
+          Whether auditing operational quality, modeling player retention, or shipping full-stack platforms from scratch, my focus is simple: remove friction, verify every assumption with data, and ship work that lasts.
+        </p>
+
+        <div class="mb-8">
+          <button type="button" class="js-open-resume inline-flex items-center gap-2.5 bg-zinc-900 hover:bg-[#FF5500] text-white px-5 py-3 font-mono-tech text-xs uppercase tracking-wider transition-colors">
+            <span>View Full Résumé &amp; CV</span>
+            <span>↗</span>
+          </button>
+        </div>
+
+        <!-- Education & Certifications Block -->
+        <div class="border-t border-zinc-300/80 pt-6 space-y-4">
+          <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400">Education &amp; Certifications</p>
+          <div class="flex items-start justify-between gap-4 text-sm">
+            <div>
+              <p class="font-semibold text-zinc-900">B.Sc. in Computer Science</p>
+              <p class="text-zinc-500 text-xs">Maseno University</p>
+            </div>
+            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">2016 — 2021</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 text-sm">
+            <div>
+              <p class="font-semibold text-zinc-900">Data Science Core &amp; Advanced AI</p>
+              <p class="text-zinc-500 text-xs">Moringa School</p>
+            </div>
+            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">2025</span>
+          </div>
+          <div class="flex items-start justify-between gap-4 text-sm">
+            <div>
+              <p class="font-semibold text-zinc-900">Cisco CCNA &amp; Cybersecurity</p>
+              <p class="text-zinc-500 text-xs">Cisco Networking Academy</p>
+            </div>
+            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Experience Ledger -->
+      <div class="lg:col-span-7 flex flex-col justify-center" data-reveal>
+        <div class="border-t border-zinc-900">
+
+          <!-- Role 1 -->
+          <div class="py-7 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="max-w-lg">
+              <div class="flex items-center gap-2.5 mb-1">
+                <span class="w-2 h-2 rounded-full bg-[#FF5500]"></span>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-zinc-900">
+                  Freelance Data Scientist &amp; Web Developer
+                </h3>
               </div>
-            </div>
-
-            <!-- Right: About Description -->
-            <div class="about-info">
-              <div class="about-label">About me</div>
-              <h2 class="about-headline">
-                I will <span class="highlight-orange">Analyze, Build &amp; Deploy</span> intelligent data &amp; software systems
-              </h2>
-              <p class="about-desc">
-                Versatile <strong>Data Analyst</strong> and <strong>Python Developer</strong> holding a B.Sc. in Computer Science from Maseno University, certified in Data Science &amp; AI from Moringa School, and Cisco CCNA certified. Experienced in taking end-to-end tools from concept to production independently.
+              <p class="font-mono-tech text-xs uppercase tracking-wider text-zinc-500 mb-3">Independent Practice • Remote &amp; Nairobi</p>
+              <p class="text-sm leading-relaxed text-zinc-600">
+                Designing and shipping custom web platforms, OCR workflows, automated reporting pipelines, and predictive ML models for commercial and healthcare clients.
               </p>
-              <p class="about-desc">
-                My work spans automated OCR computer vision pipelines, secure role-based web platforms, predictive machine learning models, and actionable visual analytics dashboards using Power BI and Tableau. I bridge rigorous quantitative analysis with production software engineering.
+            </div>
+            <span class="font-mono-tech text-xs font-medium px-3 py-1 bg-zinc-100 text-zinc-800 shrink-0 self-start">
+              2019 — PRESENT
+            </span>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="py-7 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="max-w-lg">
+              <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-zinc-900 mb-1">
+                Data, Systems &amp; ICT Support
+              </h3>
+              <p class="font-mono-tech text-xs uppercase tracking-wider text-zinc-500 mb-3">State Department of Lands &amp; Physical Planning</p>
+              <p class="text-sm leading-relaxed text-zinc-600">
+                Executed IFMIS data integrity audits and validation, resolved departmental hardware and software bottlenecks, and maintained ICT asset infrastructure.
               </p>
-              <div class="about-meta-pills">
-                <div class="meta-pill"><span>🎓</span> B.Sc. Computer Science (Maseno)</div>
-                <div class="meta-pill"><span>🤖</span> Data Science &amp; AI (Moringa)</div>
-                <div class="meta-pill"><span>🛡️</span> Cisco CCNA Certified</div>
-                <div class="meta-pill"><span>🌍</span> Remote-Ready (Nairobi, Kenya)</div>
-                <div class="meta-pill"><span>⚡</span> Full Lifecycle Ownership</div>
-              </div>
             </div>
-          </div>
-        </section>
-
-        <!-- ================================================================
-             4. FEATURED WORKS SECTION (Dennis's Real Projects)
-             ================================================================ -->
-        <section class="section works-section" id="works">
-          <h2 class="section-title">Featured Works</h2>
-          <div class="works-grid">
-
-            <!-- Project 1: OrbitIQ -->
-            <div class="work-card">
-              <div class="work-card-visual work-visual-orbit" aria-hidden="true">
-                <span class="work-visual-label">ORBITIQ · PLACEMENT PLANNER</span>
-                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
-                <img class="work-card-image" src="assets/images/blog-1.jpg" alt="">
-              </div>
-              <div class="work-card-content">
-                <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Solo Project • Live on Render</div>
-                <h3 class="work-card-title">OrbitIQ</h3>
-                <p class="work-card-desc">KCSE Results &amp; University Placement Advisor with automated OCR grade extraction.</p>
-              </div>
-              <div class="work-actions">
-                <button class="btn-work-live" data-project="orbitiq">Details</button>
-                <a href="https://orbitiq-cic0.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
-              </div>
-            </div>
-
-            <!-- Project 2: Business Loan Application Platform -->
-            <div class="work-card">
-              <div class="work-card-visual work-visual-loan" aria-hidden="true">
-                <span class="work-visual-label">BUSINESS LOAN · WORKFLOW</span>
-                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
-                <img class="work-card-image" src="assets/images/blog-2.jpg" alt="">
-              </div>
-              <div class="work-card-content">
-                <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Commercial SaaS • Team Project</div>
-                <h3 class="work-card-title">Business Loan Platform</h3>
-                <p class="work-card-desc">Secure microfinance loan system with RBAC permissions and session security.</p>
-              </div>
-              <div class="work-actions">
-                <button class="btn-work-live" data-project="loan">Details</button>
-                <a href="https://menace.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
-              </div>
-            </div>
-
-            <!-- Project 3: Koitalel Samoei University Website -->
-            <div class="work-card">
-              <div class="work-card-visual work-visual-portal" aria-hidden="true">
-                <span class="work-visual-label">KOITALEL SAMOEI · PORTAL</span>
-                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
-                <img class="work-card-image" src="assets/images/blog-3.jpg" alt="">
-              </div>
-              <div class="work-card-content">
-                <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Freelance Project • Live System</div>
-                <h3 class="work-card-title">Koitalel Samoei Portal</h3>
-                <p class="work-card-desc">Public client portal &amp; comprehensive administrative management workflows.</p>
-              </div>
-              <div class="work-actions">
-                <button class="btn-work-live" data-project="ksu">Details</button>
-                <a href="https://ksu-5wmg.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-work-live" style="background: transparent; border: 1px solid var(--primary-orange); color: var(--primary-orange-light);">Visit Site ↗</a>
-              </div>
-            </div>
-
-            <!-- Project 4: Dengue Fever Clinical Data Analysis -->
-            <div class="work-card">
-              <div class="work-card-visual work-visual-dengue" aria-hidden="true">
-                <span class="work-visual-label">DENGUE FEVER · ANALYTICS</span>
-                <span class="work-visual-mark"><svg viewBox="0 0 24 24"><path d="M6 3.75A2.75 2.75 0 0 1 8.75 1h6.5A2.75 2.75 0 0 1 18 3.75V22l-6-3.5L6 22V3.75Zm2.75-.75A.75.75 0 0 0 8 3.75v14.77l4-2.33 4 2.33V3.75a.75.75 0 0 0-.75-.75h-6.5Z"/></svg></span>
-                <img class="work-card-image" src="assets/images/blog-1.jpg" alt="">
-              </div>
-              <div class="work-card-content">
-                <div style="font-size: 0.76rem; font-weight: 700; color: var(--primary-orange); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem;">Clinic Client Project • 1 Year</div>
-                <h3 class="work-card-title">Dengue Fever Clinical Analytics</h3>
-                <p class="work-card-desc">Longitudinal healthcare trend tracking and visual dashboards for clinical staff.</p>
-              </div>
-              <div class="work-actions">
-                <button class="btn-work-live" data-project="dengue">Details</button>
-              </div>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ================================================================
-             5. MY SKILLS SECTION (Dennis's Technical Stack)
-             ================================================================ -->
-        <section class="section skills-section" id="skills">
-          <h2 class="section-title">My Skills</h2>
-          <div class="skills-grid">
-
-            <!-- 1. Python -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.008 2.752h5.81v.825H3.924S0 5.753 0 11.889c0 6.137 3.42 5.95 3.42 5.95h2.04v-2.866s-.11-3.421 3.364-3.421h5.772s3.255.056 3.255-3.153V2.656S18.39 0 11.914 0zm-3.2 1.834a1.077 1.077 0 1 1 0 2.155 1.077 1.077 0 0 1 0-2.155zm3.372 22.166c6.094 0 5.714-2.656 5.714-2.656l-.008-2.752h-5.81v-.825h8.094s3.924.48 3.924-5.656c0-6.136-3.42-5.95-3.42-5.95h-2.04v2.866s.11 3.421-3.364 3.421H8.624s-3.255-.056-3.255 3.153v5.741s-.532 2.656 5.943 2.656zm3.2-1.834a1.077 1.077 0 1 1 0-2.155 1.077 1.077 0 0 1 0 2.155z"/></svg>
-              </div>
-              <span class="skill-name">Python</span>
-            </div>
-
-            <!-- 2. SQL / MySQL -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 4.02 2 6.5s4.48 4.5 10 4.5 10-2.02 10-4.5S17.52 2 12 2zm0 6C8.13 8 5 6.88 5 5.5S8.13 3 12 3s7 1.12 7 2.5S15.87 8 12 8zm-10 4c0 2.48 4.48 4.5 10 4.5s10-2.02 10-4.5v-2.1c-2.14 1.58-5.84 2.6-10 2.6s-7.86-1.02-10-2.6V12zm0 5.5C2 19.98 6.48 22 12 22s10-2.02 10-4.5v-2.1c-2.14 1.58-5.84 2.6-10 2.6s-7.86-1.02-10-2.6v2.1z"/></svg>
-              </div>
-              <span class="skill-name">SQL (MySQL)</span>
-            </div>
-
-            <!-- 3. Machine Learning -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .26-.05.5-.14.73l2.41 2.41c.23-.09.47-.14.73-.14a2 2 0 1 1 0 4c-.26 0-.5-.05-.73-.14l-2.41 2.41c.09.23.14.47.14.73a2 2 0 1 1-4 0c0-.26.05-.5.14-.73L7.73 11.27c-.23.09-.47.14-.73.14a2 2 0 1 1 0-4c.26 0 .5.05.73.14l2.41-2.41c-.09-.23-.14-.47-.14-.73a2 2 0 0 1 2-2zm0 13a2 2 0 0 1 2 2c0 .26-.05.5-.14.73l2.41 2.41c.23-.09.47-.14.73-.14a2 2 0 1 1 0 4c-.26 0-.5-.05-.73-.14l-2.41-2.41c.09-.23.14-.47.14-.73a2 2 0 1 1-4 0z"/></svg>
-              </div>
-              <span class="skill-name">Scikit-Learn</span>
-            </div>
-
-            <!-- 4. TensorFlow & Keras -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm-1.04 19.387L3.684 15.21V8.79l7.276 4.198v6.399zm2.08 0v-6.399l7.276-4.198v6.42l-7.276 4.177zM12 11.53L4.724 7.332 12 3.134l7.276 4.198L12 11.53z"/></svg>
-              </div>
-              <span class="skill-name">TensorFlow</span>
-            </div>
-
-            <!-- 5. Power BI -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M4 11h3v10H4zm5-4h3v14H9zm5-5h3v19h-3zm5 8h3v11h-3z"/></svg>
-              </div>
-              <span class="skill-name">Power BI</span>
-            </div>
-
-            <!-- 6. Tableau -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M11.39 0v3.42H8.38V4.8h3.01v3.42h1.41V4.8h3.01V3.42h-3.01V0h-1.41zm6.77 5.07v3.08h-2.69v1.24h2.69v3.08h1.27V9.39h2.69V8.15h-2.69V5.07h-1.27zM4.62 6.31v3.08H1.93v1.24h2.69v3.08h1.27v-3.08h2.69V9.39H5.89V6.31H4.62zm6.77 4.3v4.61H7.07v1.86h4.32v4.61h1.92v-4.61h4.32v-1.86h-4.32v-4.61h-1.92z"/></svg>
-              </div>
-              <span class="skill-name">Tableau</span>
-            </div>
-
-            <!-- 7. Pandas & NumPy -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 1 0 22 12 10 10 0 0 0 12 2zm1 14.93V15h-2v1.93A8 8 0 0 1 4.07 13H6v-2H4.07A8 8 0 0 1 11 4.07V6h2V4.07A8 8 0 0 1 19.93 11H18v2h1.93A8 8 0 0 1 13 16.93zM12 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4z"/></svg>
-              </div>
-              <span class="skill-name">Pandas / NumPy</span>
-            </div>
-
-            <!-- 8. OCR & Computer Vision -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M3 4V1h2v2h2v2H3zm16-3h2v3h-4V2h2V1zm2 19v3h-2v-2h-2v-2h4zm-18 3v-3h4v2H5v1H3zm3-12h12v6H6v-6zm2 2v2h8v-2H8z"/></svg>
-              </div>
-              <span class="skill-name">OCR Pipelines</span>
-            </div>
-
-            <!-- 9. HTML5 / Web Dev -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm7.031 9.75l-.232-2.718h11.455l.232-2.719H5.539l.71 8.156h8.848l-.348 3.906-2.76.744-2.76-.744-.176-2.031H6.674l.348 4.281 4.965 1.381 4.965-1.381.71-7.669H8.531z"/></svg>
-              </div>
-              <span class="skill-name">Web Integration</span>
-            </div>
-
-            <!-- 10. Cisco CCNA & Security -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-              </div>
-              <span class="skill-name">Cisco CCNA</span>
-            </div>
-
-            <!-- 11. Jupyter Notebook -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M12 0a11.95 11.95 0 0 0-7.3 2.5A5.6 5.6 0 0 1 7.4 5a5.55 5.55 0 0 1 2.3-1.6A11.96 11.96 0 0 1 12 3c4.9 0 9.1 3 10.9 7.2a5.55 5.55 0 0 1-2.3 1.6 5.6 5.6 0 0 1-2.7-2.5A11.95 11.95 0 0 0 12 0zm0 24a11.95 11.95 0 0 0 7.3-2.5 5.6 5.6 0 0 1-2.7-2.5 5.55 5.55 0 0 1-2.3 1.6A11.96 11.96 0 0 1 12 21c-4.9 0-9.1-3-10.9-7.2a5.55 5.55 0 0 1 2.3-1.6 5.6 5.6 0 0 1 2.7 2.5A11.95 11.95 0 0 0 12 24z"/></svg>
-              </div>
-              <span class="skill-name">Jupyter</span>
-            </div>
-
-            <!-- 12. Cloud & Deployment (Render / PythonAnywhere) -->
-            <div class="skill-item">
-              <div class="skill-icon-box">
-                <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/></svg>
-              </div>
-              <span class="skill-name">Cloud / Render</span>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- ================================================================
-             6. BLOG & RESEARCH ARTICLES
-             =============================================================== -->
-        <section class="section blog-section" id="blog">
-          <h2 class="section-title">Blog &amp; Insights</h2>
-          <div class="blog-grid">
-
-            <!-- Blog Post 1: OCR Pipeline -->
-            <article class="blog-card" data-blog="ocr">
-              <img src="assets/images/blog-1.jpg" alt="Automated OCR Data Extraction" class="blog-card-img">
-              <div class="blog-card-overlay"></div>
-              <div class="blog-card-content">
-                <h3 class="blog-card-title">Engineering an Automated OCR Pipeline for Exam Slip Digitization</h3>
-                <div class="blog-card-meta">
-                  <span class="blog-card-date">Case Study • Python &amp; CV</span>
-                  <button class="blog-card-share" title="Share article" aria-label="Share article">
-                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Blog Post 2: Microfinance SaaS Security -->
-            <article class="blog-card" data-blog="security">
-              <img src="assets/images/blog-2.jpg" alt="Session Security in Python SaaS" class="blog-card-img">
-              <div class="blog-card-overlay"></div>
-              <div class="blog-card-content">
-                <h3 class="blog-card-title">Architecting RBAC and Strict Session Security for Commercial SaaS</h3>
-                <div class="blog-card-meta">
-                  <span class="blog-card-date">Architecture • Python Web</span>
-                  <button class="blog-card-share" title="Share article" aria-label="Share article">
-                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Blog Post 3: Longitudinal Healthcare Analytics -->
-            <article class="blog-card" data-blog="healthcare">
-              <img src="assets/images/blog-3.jpg" alt="Clinical Analytics Dashboards" class="blog-card-img">
-              <div class="blog-card-overlay"></div>
-              <div class="blog-card-content">
-                <h3 class="blog-card-title">Tracking Clinical Infection Trends: Longitudinal Healthcare Analytics</h3>
-                <div class="blog-card-meta">
-                  <span class="blog-card-date">Data Science • Healthcare</span>
-                  <button class="blog-card-share" title="Share article" aria-label="Share article">
-                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                  </button>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- ================================================================
-             7. GET A QUOTE / CONTACT SECTION (Dennis's Real Contact Info)
-             ================================================================ -->
-        <section class="section quote-section" id="quote">
-          <!-- Floating emoji next to Get a quote -->
-          <div class="floating-asset emoji-contact-left" data-parallax-speed="16" data-parallax-rotate="-15">
-            <img src="assets/images/cool-emoji.png" alt="3D Cool Emoji">
+            <span class="font-mono-tech text-xs font-medium px-3 py-1 bg-zinc-100 text-zinc-800 shrink-0 self-start">
+              2025 — 2026
+            </span>
           </div>
 
-          <div class="quote-grid">
-            <!-- Left Info Column -->
-            <div class="quote-left">
-              <h2 class="quote-title">Get in touch</h2>
-              <p class="quote-desc">
-                Whether you have an upcoming data analytics project, machine learning pipeline, Python web application, or full-time remote opportunity, I am immediately available to collaborate.
+          <!-- Role 3 -->
+          <div class="py-7 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="max-w-lg">
+              <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-zinc-900 mb-1">
+                Field Engineer Intern
+              </h3>
+              <p class="font-mono-tech text-xs uppercase tracking-wider text-zinc-500 mb-3">Net Mtaani</p>
+              <p class="text-sm leading-relaxed text-zinc-600">
+                Maintained network infrastructure and resolved connectivity bottlenecks across client deployments, improving overall network uptime by 15%.
               </p>
-
-              <!-- Social / Profile Links Row -->
-              <div class="quote-social-row">
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener" class="quote-social-link" aria-label="LinkedIn" title="LinkedIn">
-                  <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-                <!-- GitHub -->
-                <a href="https://github.com" target="_blank" rel="noopener" class="quote-social-link" aria-label="GitHub" title="GitHub">
-                  <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                </a>
-                <!-- Email -->
-                <a href="mailto:shemdennis5@gmail.com" class="quote-social-link" aria-label="Email" title="Email">
-                  <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l9.518 7.714 9.518-7.714v11.817h-19.036z"/></svg>
-                </a>
-                <!-- Phone -->
-                <a href="tel:+254721877088" class="quote-social-link" aria-label="Phone" title="Phone">
-                  <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.4-1.1-.6-2.3-.6-3.5 0-.6-.4-1-1-1h-3.5c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>
-                </a>
-              </div>
-
-              <!-- Contact Rows -->
-              <div class="quote-contact-info">
-                <div class="contact-row">
-                  <span class="contact-row-label">Email:</span>
-                  <span class="contact-row-value"><a href="mailto:shemdennis5@gmail.com">shemdennis5@gmail.com</a></span>
-                </div>
-                <div class="contact-row">
-                  <span class="contact-row-label">Phone:</span>
-                  <span class="contact-row-value"><a href="tel:+254721877088">+254 721 877 088</a></span>
-                </div>
-                <div class="contact-row">
-                  <span class="contact-row-label">Location:</span>
-                  <span class="contact-row-value">Nairobi, Kenya (Remote-Ready)</span>
-                </div>
-                <div class="contact-row">
-                  <span class="contact-row-label">Status:</span>
-                  <span class="contact-row-value" style="color: var(--primary-orange-light);">● Available for full-time, contract, or remote</span>
-                </div>
-              </div>
             </div>
-
-            <!-- Right Terracotta Form Card -->
-            <div class="quote-form-card">
-              <form class="contact-form" id="quoteForm" novalidate>
-                <div class="form-group">
-                  <input type="text" id="contactName" class="form-input" placeholder="Your Full Name" required>
-                </div>
-                <div class="form-group">
-                  <input type="email" id="contactEmail" class="form-input" placeholder="Your Email Address" required>
-                </div>
-                <div class="form-group">
-                  <input type="tel" id="contactPhone" class="form-input" placeholder="Your Phone Number">
-                </div>
-                <div class="form-group">
-                  <textarea id="contactMessage" class="form-textarea" placeholder="Type Your Message..." required></textarea>
-                </div>
-                <div class="form-submit-container">
-                  <button type="submit" class="btn-send-message" id="sendBtn">
-                    <span>Send message</span>
-                  </button>
-                </div>
-              </form>
-            </div>
+            <span class="font-mono-tech text-xs font-medium px-3 py-1 bg-zinc-100 text-zinc-800 shrink-0 self-start">
+              2023
+            </span>
           </div>
-        </section>
 
-        <!-- ================================================================
-             8. FOOTER
-             ================================================================ -->
-        <footer class="site-footer">
-          <p>&copy; 2024 <span id="footerCopyrightName">Dennis Shem O. Limo</span>. All Rights Reserved. Data Science • Python • Software Engineering.</p>
-        </footer>
+        </div>
+      </div>
 
-      </div> <!-- .portfolio-inner -->
-    </main> <!-- .portfolio-card-container -->
-  </div> <!-- .portfolio-wrapper -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 5: CONTACT & EDITORIAL FOOTER (High-Contrast Obsidian)
+  ====================================================================== -->
+  <footer id="contact" class="bg-[#111113] text-white pt-20 sm:pt-28 pb-10 px-5 sm:px-10 lg:px-14">
+    <div class="max-w-7xl mx-auto">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-zinc-800 items-start">
+        <div class="lg:col-span-6">
+          <p class="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#FF5500] mb-3">
+            04 // START A CONVERSATION
+          </p>
+          <h2 class="font-display footer-mega-text uppercase text-white mb-6">
+            LET’S BUILD<span class="text-[#FF5500]">.</span>
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-zinc-400 max-w-md mb-6">
+            Available for remote roles, freelance full-stack web builds, UI/UX redesigns, and applied data science engagements.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:shemdennis5@gmail.com" class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#FF5500] hover:bg-[#e04b00] text-white font-mono-tech text-xs uppercase tracking-wider font-semibold transition-colors">
+              <span>shemdennis5@gmail.com</span>
+              <span>↗</span>
+            </a>
+            <button id="copy-email-btn" data-email="shemdennis5@gmail.com" class="px-5 py-3.5 border border-zinc-700 hover:border-white text-zinc-300 hover:text-white font-mono-tech text-xs uppercase tracking-wider transition-colors">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Message Form wired to /api/contact -->
+        <div class="lg:col-span-6">
+          <form class="space-y-5 border border-zinc-800 bg-zinc-900/50 p-6 sm:p-8" id="quoteForm" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contactName" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">Name *</label>
+                <input type="text" id="contactName" class="w-full bg-transparent border-b border-zinc-700 focus:border-[#FF5500] outline-none py-2.5 text-sm text-white placeholder:text-zinc-600 transition-colors" placeholder="Your full name" required>
+              </div>
+              <div>
+                <label for="contactEmail" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">Email *</label>
+                <input type="email" id="contactEmail" class="w-full bg-transparent border-b border-zinc-700 focus:border-[#FF5500] outline-none py-2.5 text-sm text-white placeholder:text-zinc-600 transition-colors" placeholder="you@company.com" required>
+              </div>
+            </div>
+            <div>
+              <label for="contactPhone" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">Phone (Optional)</label>
+              <input type="tel" id="contactPhone" class="w-full bg-transparent border-b border-zinc-700 focus:border-[#FF5500] outline-none py-2.5 text-sm text-white placeholder:text-zinc-600 transition-colors" placeholder="+254 ...">
+            </div>
+            <div>
+              <label for="contactMessage" class="block font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-2">Project Brief *</label>
+              <textarea id="contactMessage" rows="3" class="w-full bg-transparent border-b border-zinc-700 focus:border-[#FF5500] outline-none py-2.5 text-sm text-white placeholder:text-zinc-600 resize-y transition-colors" placeholder="Tell me about your project or role..." required></textarea>
+            </div>
+            <button type="submit" id="sendBtn" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-white text-zinc-900 hover:bg-[#FF5500] hover:text-white font-mono-tech text-xs uppercase tracking-wider font-semibold transition-colors cursor-pointer disabled:opacity-60">
+              <span>Send Message →</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Meta Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tech text-zinc-500">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>NAIROBI, KENYA (EAT / UTC+3) • OPEN TO GLOBAL REMOTE</span>
+        </div>
+
+        <div class="flex items-center gap-6 uppercase">
+          <a href="https://github.com/Shemshemy" target="_blank" rel="noopener" class="hover:text-[#FF5500] transition-colors">GitHub</a>
+          <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener" class="hover:text-[#FF5500] transition-colors">LinkedIn</a>
+          <a href="/admin" class="hover:text-[#FF5500] transition-colors">Admin</a>
+          <a href="#top" class="text-zinc-300 hover:text-[#FF5500] transition-colors">Back to Top ↑</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
 
   <!-- ====================================================================
-       DRAWER MENU OVERLAY
+       MOBILE DRAWER OVERLAY
        ==================================================================== -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-content" aria-label="Mobile Navigation">
       <div>
-        <div class="drawer-header">
-          <div class="site-logo">
-            <img src="assets/images/New%20order/Logos/Logowhite.png" alt="Dennis Data &amp; Design logo">
-          </div>
-          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu">&times;</button>
+        <div class="flex items-center justify-between pb-4 border-b border-zinc-300/80">
+          <span class="font-display text-2xl uppercase tracking-tight text-zinc-900">DENNIS<span class="text-[#FF5500]">.</span></span>
+          <button class="w-9 h-9 border border-zinc-300/80 inline-flex items-center justify-center text-xl text-zinc-900 hover:border-[#FF5500] hover:text-[#FF5500]" id="drawerCloseBtn" aria-label="Close menu">&times;</button>
         </div>
         <nav>
-          <ul class="drawer-nav-list">
-            <li><a href="#hero" class="drawer-nav-link"><span>01</span> Home</a></li>
-            <li><a href="#about" class="drawer-nav-link"><span>02</span> About Me</a></li>
-            <li><a href="#works" class="drawer-nav-link"><span>03</span> Key Projects</a></li>
-            <li><a href="#skills" class="drawer-nav-link"><span>04</span> Technical Skills</a></li>
-            <li><a href="#blog" class="drawer-nav-link"><span>05</span> Insights</a></li>
-            <li><a href="#quote" class="drawer-nav-link"><span>06</span> Contact Me</a></li>
+          <ul class="divide-y divide-zinc-200 my-6">
+            <li><a href="#top" class="drawer-nav-link flex items-center gap-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#FF5500]"><span class="font-mono-tech text-xs text-[#FF5500]">01</span> Home</a></li>
+            <li><a href="#work" class="drawer-nav-link flex items-center gap-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#FF5500]"><span class="font-mono-tech text-xs text-[#FF5500]">02</span> Work</a></li>
+            <li><a href="#capabilities" class="drawer-nav-link flex items-center gap-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#FF5500]"><span class="font-mono-tech text-xs text-[#FF5500]">03</span> Capabilities</a></li>
+            <li><a href="#about" class="drawer-nav-link flex items-center gap-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#FF5500]"><span class="font-mono-tech text-xs text-[#FF5500]">04</span> About</a></li>
+            <li><a href="#contact" class="drawer-nav-link flex items-center gap-4 py-3.5 text-sm font-semibold uppercase tracking-wider text-zinc-900 hover:text-[#FF5500]"><span class="font-mono-tech text-xs text-[#FF5500]">05</span> Contact</a></li>
           </ul>
         </nav>
       </div>
-      <div class="drawer-footer">
-        <p>Nairobi, Kenya • Remote-Ready</p>
-        <p style="color: var(--primary-orange); margin-top: 0.3rem;">shemdennis5@gmail.com</p>
-        <button class="drawer-resume-button" id="resumeModalBtn" type="button">View résumé &amp; credentials ↗</button>
-        <div style="margin-top: 1rem;">
-          <a href="/admin" style="font-size: 0.76rem; color: #a1a1aa; border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 0.3rem;">
-            <span>🔒</span> Admin Inbox
-          </a>
-        </div>
+      <div class="pt-4 border-t border-zinc-300/80 space-y-3">
+        <p class="font-mono-tech text-xs text-zinc-500">Nairobi, Kenya • Remote-Ready</p>
+        <p class="font-mono-tech text-xs text-[#FF5500]">shemdennis5@gmail.com</p>
+        <button class="js-open-resume w-full bg-zinc-900 hover:bg-[#FF5500] text-white py-3 text-xs font-mono-tech uppercase tracking-[0.12em] transition-colors" id="resumeModalBtn" type="button">View Résumé &amp; CV ↗</button>
+        <a href="/admin" class="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500 hover:text-[#FF5500]">
+          <span>🔒</span> Admin Inbox
+        </a>
       </div>
     </aside>
   </div>
 
   <!-- ====================================================================
-       INTERACTIVE MODAL OVERLAY (Projects, Blog Articles, Resume)
+       INTERACTIVE MODAL OVERLAY
        ==================================================================== -->
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
     <div class="modal-box">
       <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
-      <h3 id="modalTitle" style="font-size: 1.5rem; margin-bottom: 1.2rem; color: #ffffff; padding-right: 2rem;"></h3>
+      <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-zinc-900 pr-10 mb-5"></h3>
       <div id="modalBody"></div>
     </div>
   </div>
@@ -580,8 +906,6 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- Scripts -->
-  <script src="js/parallax.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
