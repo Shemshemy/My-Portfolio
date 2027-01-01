@@ -5,6 +5,32 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
+  async function loadTechMarquee() {
+    const strip = document.querySelector('.tech-marquee');
+    const track = strip?.querySelector('.tech-marquee-track');
+    if (!track) return;
+    try {
+      const response = await fetch('/api/skills');
+      const data = await response.json();
+      if (!response.ok || !data.success || !Array.isArray(data.skills)) return;
+      const skills = data.skills.filter(skill => skill.icon_svg);
+      if (!skills.length) return;
+      const group = document.createElement('div');
+      group.className = 'tech-marquee-group';
+      skills.forEach(skill => {
+        const mark = document.createElement('span');
+        mark.className = 'tech-marquee-mark';
+        mark.innerHTML = skill.icon_svg;
+        group.appendChild(mark);
+      });
+      track.replaceChildren(group, group.cloneNode(true));
+      strip.hidden = false;
+    } catch (error) {
+      // Leave the decorative strip hidden if the skills are unavailable.
+    }
+  }
+  loadTechMarquee();
+
   // ==========================================================================
   // 1. NAVIGATION DRAWER
   // ==========================================================================

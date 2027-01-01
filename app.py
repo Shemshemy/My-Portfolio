@@ -19,6 +19,7 @@ import time
 import hmac
 import secrets
 import logging
+import threading
 from werkzeug.utils import secure_filename
 from flask import Flask, request, jsonify, send_from_directory
 
@@ -38,6 +39,8 @@ app = Flask(__name__, static_folder=None)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_PATH = os.environ.get('DATABASE_PATH', os.path.join(BASE_DIR, 'portfolio.db'))
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+experience_init_lock = threading.Lock()
+experience_initialized = [False]
 UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', os.path.join(BASE_DIR, 'assets', 'images', 'uploads'))
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
 PORT = int(os.environ.get('PORT', 5000))
@@ -122,6 +125,45 @@ def get_db():
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
+
+def ensure_work_experience():
+    """Create the experience ledger once, preserving the existing public entries."""
+    with experience_init_lock:
+        if experience_initialized[0]:
+            return
+        with get_db() as conn:
+            cursor = conn.cursor()
+            if DATABASE_URL:
+                cursor.execute('SELECT pg_advisory_xact_lock(84720136)')
+                cursor.execute("SELECT to_regclass('portfolio_cms.work_experience')")
+            else:
+                cursor.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'work_experience'")
+            existing = cursor.fetchone()
+            if not existing or not existing[0]:
+                cursor.execute('''
+                    CREATE TABLE work_experience (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        role TEXT NOT NULL,
+                        organization TEXT NOT NULL,
+                        location TEXT,
+                        period TEXT NOT NULL,
+                        description TEXT NOT NULL,
+                        sort_order INTEGER DEFAULT 0
+                    )
+                ''')
+                cursor.executemany('''
+                    INSERT INTO work_experience (role, organization, location, period, description, sort_order)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                ''', [
+                    ('Freelance Data Scientist & Web Developer', 'Independent Practice', 'Remote & Nairobi',
+                     '2019 — Present', 'Designing and shipping custom web platforms, OCR workflows, automated reporting pipelines, and predictive ML models for commercial and healthcare clients.', 0),
+                    ('Data, Systems & ICT Support', 'State Department of Lands & Physical Planning', '',
+                     '2025 — 2026', 'Executed IFMIS data integrity audits and validation, resolved departmental hardware and software bottlenecks, and maintained ICT asset infrastructure.', 1),
+                    ('Field Engineer Intern', 'Net Mtaani', '', '2023',
+                     'Maintained network infrastructure and resolved connectivity bottlenecks across client deployments, improving overall network uptime by 15%.', 2),
+                ])
+            conn.commit()
+        experience_initialized[0] = True
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -559,6 +601,66 @@ def delete_project(item_id):
         cursor.execute('DELETE FROM projects WHERE id = ?', (item_id,))
         conn.commit()
         return jsonify({'success': True, 'message': 'Project deleted!'})
+
+@app.route('/api/work-experience', methods=['GET'])
+def get_work_experience():
+    ensure_work_experience()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM work_experience ORDER BY sort_order ASC, id ASC')
+        return jsonify({'success': True, 'entries': [dict(row) for row in cursor.fetchall()]})
+
+
+def work_experience_values(data):
+    fields = ['role', 'organization', 'location', 'period', 'description']
+    values = [str(data.get(field) or '').strip() for field in fields]
+    if not all(values[i] for i in (0, 1, 3, 4)):
+        return None
+    try:
+        order = int(data.get('sort_order', 0))
+    except (TypeError, ValueError):
+        return None
+    return (*values, order)
+
+
+@app.route('/api/admin/work-experience', methods=['POST'])
+def add_work_experience():
+    if not verify_admin_auth():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 401
+    values = work_experience_values(request.get_json(silent=True) or {})
+    if values is None:
+        return jsonify({'success': False, 'error': 'Role, organization, period, description and a numeric order are required.'}), 400
+    ensure_work_experience()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO work_experience (role, organization, location, period, description, sort_order) VALUES (?, ?, ?, ?, ?, ?)', values)
+        item_id = cursor.lastrowid
+        conn.commit()
+    return jsonify({'success': True, 'id': item_id}), 201
+
+
+@app.route('/api/admin/work-experience/<int:item_id>', methods=['PUT', 'DELETE'])
+def change_work_experience(item_id):
+    if not verify_admin_auth():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 401
+    values = None
+    if request.method == 'PUT':
+        values = work_experience_values(request.get_json(silent=True) or {})
+        if values is None:
+            return jsonify({'success': False, 'error': 'Role, organization, period, description and a numeric order are required.'}), 400
+    ensure_work_experience()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT id FROM work_experience WHERE id = ?', (item_id,))
+        if not cursor.fetchone():
+            return jsonify({'success': False, 'error': 'Entry not found'}), 404
+        if request.method == 'PUT':
+            cursor.execute('UPDATE work_experience SET role = ?, organization = ?, location = ?, period = ?, description = ?, sort_order = ? WHERE id = ?', (*values, item_id))
+        else:
+            cursor.execute('DELETE FROM work_experience WHERE id = ?', (item_id,))
+        conn.commit()
+    return jsonify({'success': True})
+
 
 # Skills CRUD
 @app.route('/api/admin/skills', methods=['POST'])

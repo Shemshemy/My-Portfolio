@@ -13,6 +13,53 @@
 body { margin: 0; }
 img, svg { max-width: 100%; }
 
+/* A small, inset strip of moving technology marks above the footer. */
+.tech-marquee {
+  position: relative;
+  padding: 24px var(--page-edge);
+  background: #fff;
+  overflow: hidden;
+}
+.tech-marquee-window {
+  max-width: 960px;
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+}
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tech-marquee-slide 32s linear infinite;
+}
+.tech-marquee-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: min(calc(100vw - 2 * var(--page-gutter)), 960px);
+  gap: clamp(26px, 5vw, 64px);
+  padding: 8px 24px;
+  flex: none;
+}
+.tech-marquee-mark { display: inline-flex; align-items: center; flex: none; }
+.tech-marquee-group svg {
+  width: clamp(20px, 2.3vw, 28px);
+  height: clamp(20px, 2.3vw, 28px);
+  flex: none;
+  color: #71717a;
+  fill: currentColor;
+}
+.tech-marquee:hover .tech-marquee-track { animation-play-state: paused; }
+@keyframes tech-marquee-slide {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee-track { animation: none; width: 100%; }
+  .tech-marquee-group { min-width: 0; width: 100%; flex-wrap: wrap; gap: 20px; }
+  .tech-marquee-group + .tech-marquee-group { display: none; }
+  .tech-marquee-window { mask-image: none; -webkit-mask-image: none; }
+}
+
 #top {
   padding-inline: var(--page-edge);
   height: 100svh;
