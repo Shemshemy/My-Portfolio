@@ -21,6 +21,7 @@ import secrets
 import logging
 import threading
 import mimetypes
+import io
 from werkzeug.utils import secure_filename
 from flask import Flask, request, jsonify, send_from_directory
 
@@ -217,6 +218,22 @@ def store_upload_in_r2(data, filename, content_type=None):
         CacheControl='public, max-age=31536000, immutable'
     )
     return os.environ['R2_PUBLIC_BASE_URL'].rstrip('/') + '/' + quote(key, safe='/')
+
+def optimize_image_upload(data):
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    try:
+        with Image.open(io.BytesIO(data)) as source:
+            source.seek(0)
+            image = ImageOps.exif_transpose(source)
+            has_alpha = 'A' in image.getbands() or 'transparency' in image.info
+            image = image.convert('RGBA' if has_alpha else 'RGB')
+            image.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+            optimized = io.BytesIO()
+            image.save(optimized, format='WEBP', quality=80, method=6)
+            return optimized.getvalue()
+    except (UnidentifiedImageError, OSError, ValueError) as error:
+        raise ValueError('The uploaded file could not be processed as an image.') from error
 
 def init_db(seed=True):
     with get_db() as conn:
@@ -543,16 +560,20 @@ def upload_file():
                 'success': False,
                 'error': 'Missing R2 settings: ' + ', '.join(missing_r2_settings())
             }), 503
-        data = file.read()
+        try:
+            data = optimize_image_upload(file.read())
+        except ValueError as error:
+            return jsonify({'success': False, 'error': str(error)}), 400
         if r2_storage_configured():
             try:
-                public_url = store_upload_in_r2(data, filename, file.mimetype)
+                optimized_name = os.path.splitext(filename)[0] + '.webp'
+                public_url = store_upload_in_r2(data, optimized_name, 'image/webp')
             except Exception:
                 logging.exception('R2 image upload failed')
                 return jsonify({'success': False, 'error': 'Image storage failed. Please try again.'}), 502
             return jsonify({'success': True, 'url': public_url, 'filename': filename}), 201
 
-        filename = f"upload_{int(time.time())}_{secrets.token_hex(4)}_{filename}"
+        filename = f"upload_{int(time.time())}_{secrets.token_hex(4)}_{os.path.splitext(filename)[0]}.webp"
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
         with open(filepath, 'wb') as saved_file:
             saved_file.write(data)
@@ -591,8 +612,9 @@ def migrate_uploaded_images():
                     continue
                 try:
                     with open(filepath, 'rb') as image_file:
-                        data = image_file.read()
-                    public_url = store_upload_in_r2(data, os.path.basename(filepath))
+                        data = optimize_image_upload(image_file.read())
+                    object_name = os.path.splitext(os.path.basename(filepath))[0] + '.webp'
+                    public_url = store_upload_in_r2(data, object_name, 'image/webp')
                     cursor.execute(f'UPDATE {table} SET image_url = ? WHERE id = ?', (public_url, row['id']))
                     migrated += 1
                 except Exception:

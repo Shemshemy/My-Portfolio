@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
               row.innerHTML = `
                 <div>
                   <div class="project-thumbnail relative h-56 w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="" class="project-thumbnail-image" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
+                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="" loading="lazy" decoding="async" fetchpriority="low" class="project-thumbnail-image" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
                     <span class="absolute bottom-3 right-3 bg-zinc-900 text-white px-2 py-1 font-mono text-xs">${num}</span>
                   </div>
                   <div class="p-6 sm:p-8">
@@ -619,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </button>
                   </div>
                   <div class="aspect-[16/9] w-full overflow-hidden border border-zinc-200 mb-5 bg-zinc-100">
-                    <img src="${escapeHtml(b.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" onerror="this.src='assets/images/blog-1.jpg'">
+                    <img src="${escapeHtml(b.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(b.title)}" loading="lazy" decoding="async" fetchpriority="low" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
                   </div>
                   <h3 class="text-xl font-bold text-zinc-900 group-hover:text-[#FF5500] transition-colors leading-snug">${escapeHtml(b.title)}</h3>
                 </div>
