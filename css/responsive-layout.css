@@ -295,26 +295,53 @@ img, svg { max-width: 100%; }
 }
 #projects-grid .project-card > div:last-child {
   padding: 12px clamp(16px, 1.6vw, 24px);
-  gap: 10px;
+  display: grid;
+  grid-template-rows: 34px 48px;
+  gap: 8px;
 }
 #projects-grid .project-card .btn-work-live,
 #projects-grid .project-card > div:last-child > a {
   min-height: 38px;
 }
 #projects-grid .project-card .project-card-footer {
-  display: grid;
-  gap: 10px;
-  padding: 12px clamp(16px, 1.6vw, 24px);
+  grid-template-rows: 34px 48px;
+}
+#projects-grid .project-card > div:last-child > :first-child:not(.project-actions) {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a1a1aa #e4e4e7;
+  white-space: nowrap;
+}
+#projects-grid .project-card > div:last-child > :first-child:not(.project-actions)::-webkit-scrollbar {
+  height: 3px;
+}
+#projects-grid .project-card > div:last-child > :first-child:not(.project-actions)::-webkit-scrollbar-track {
+  background: #e4e4e7;
+}
+#projects-grid .project-card > div:last-child > :first-child:not(.project-actions)::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
 }
 #projects-grid .project-tags {
-  align-content: start;
-  min-height: 0;
+  align-content: center;
+  min-height: 34px;
 }
 #projects-grid .project-tags > span {
+  flex: none;
+  white-space: nowrap;
   padding: 3px 6px;
   font-size: 10px;
 }
 #projects-grid .project-actions {
+  grid-row: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
@@ -323,7 +350,7 @@ img, svg { max-width: 100%; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 38px;
+  min-height: 48px;
   padding-inline: 8px;
   font-size: 11px;
   letter-spacing: .05em;
@@ -331,6 +358,11 @@ img, svg { max-width: 100%; }
   text-align: center;
 }
 #projects-grid .project-actions > :only-child { grid-column: 1 / -1; }
+#projects-grid .project-card > div:last-child > a {
+  grid-row: 2;
+  align-self: center;
+  justify-self: end;
+}
 @media (min-width: 1100px) {
   #projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -487,7 +519,6 @@ img, svg { max-width: 100%; }
     min-height: 130px;
     max-height: 190px;
   }
-  #projects-grid .project-card > div:last-child { flex-wrap: wrap; }
   #projects-grid .project-tags { min-height: 0; }
   #project-filters {
     display: grid;

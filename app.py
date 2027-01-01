@@ -20,6 +20,7 @@ import hmac
 import secrets
 import logging
 import threading
+import mimetypes
 from werkzeug.utils import secure_filename
 from flask import Flask, request, jsonify, send_from_directory
 
@@ -184,6 +185,38 @@ def ensure_credentials():
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+R2_SETTING_NAMES = (
+        'R2_ENDPOINT_URL', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY',
+        'R2_BUCKET', 'R2_PUBLIC_BASE_URL'
+)
+
+def missing_r2_settings():
+    return [key for key in R2_SETTING_NAMES if not os.environ.get(key, '').strip()]
+
+def r2_storage_configured():
+    return not missing_r2_settings()
+
+def store_upload_in_r2(data, filename, content_type=None):
+    import boto3
+    from urllib.parse import quote
+
+    key = f"portfolio/uploads/{int(time.time())}_{secrets.token_hex(6)}_{secure_filename(filename)}"
+    client = boto3.client(
+        's3',
+        endpoint_url=os.environ['R2_ENDPOINT_URL'],
+        aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
+        aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],
+        region_name='auto'
+    )
+    client.put_object(
+        Bucket=os.environ['R2_BUCKET'],
+        Key=key,
+        Body=data,
+        ContentType=content_type or mimetypes.guess_type(filename)[0] or 'application/octet-stream',
+        CacheControl='public, max-age=31536000, immutable'
+    )
+    return os.environ['R2_PUBLIC_BASE_URL'].rstrip('/') + '/' + quote(key, safe='/')
 
 def init_db(seed=True):
     with get_db() as conn:
@@ -404,6 +437,9 @@ def seed_initial_data(cursor, conn):
     conn.commit()
 
 # Initialize DB on load
+if IS_PRODUCTION and not DATABASE_URL:
+    raise RuntimeError('DATABASE_URL must be set in production. Refusing to start with temporary local storage.')
+
 if not DATABASE_URL:
     init_db()
 
@@ -501,10 +537,25 @@ def upload_file():
         return jsonify({'success': False, 'error': 'No selected file'}), 400
 
     if file and allowed_file(file.filename):
-        ext = file.filename.rsplit('.', 1)[1].lower()
-        filename = f"upload_{int(time.time())}_{secure_filename(file.filename)}"
+        filename = secure_filename(file.filename)
+        if IS_PRODUCTION and not r2_storage_configured():
+            return jsonify({
+                'success': False,
+                'error': 'Missing R2 settings: ' + ', '.join(missing_r2_settings())
+            }), 503
+        data = file.read()
+        if r2_storage_configured():
+            try:
+                public_url = store_upload_in_r2(data, filename, file.mimetype)
+            except Exception:
+                logging.exception('R2 image upload failed')
+                return jsonify({'success': False, 'error': 'Image storage failed. Please try again.'}), 502
+            return jsonify({'success': True, 'url': public_url, 'filename': filename}), 201
+
+        filename = f"upload_{int(time.time())}_{secrets.token_hex(4)}_{filename}"
         filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-        file.save(filepath)
+        with open(filepath, 'wb') as saved_file:
+            saved_file.write(data)
 
         public_url = f"assets/images/uploads/{filename}"
         return jsonify({
@@ -514,6 +565,41 @@ def upload_file():
         }), 201
 
     return jsonify({'success': False, 'error': 'Allowed file types: png, jpg, jpeg, webp, gif'}), 400
+
+
+@app.route('/api/admin/migrate-uploads', methods=['POST'])
+def migrate_uploaded_images():
+    if not verify_admin_auth():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 401
+    if not r2_storage_configured():
+        return jsonify({'success': False, 'error': 'Missing R2 settings: ' + ', '.join(missing_r2_settings())}), 503
+
+    uploads_root = os.path.realpath(app.config['UPLOAD_FOLDER'])
+    migrated = 0
+    missing = []
+    errors = []
+    with get_db() as conn:
+        cursor = conn.cursor()
+        for table in ('projects', 'blogs'):
+            cursor.execute(f"SELECT id, title, image_url FROM {table} WHERE image_url LIKE ?", ('assets/images/uploads/%',))
+            rows = cursor.fetchall()
+            for row in rows:
+                relative_path = row['image_url'].split('?', 1)[0]
+                filepath = os.path.realpath(os.path.join(BASE_DIR, relative_path))
+                if not filepath.startswith(uploads_root + os.sep) or not os.path.isfile(filepath):
+                    missing.append(row['title'])
+                    continue
+                try:
+                    with open(filepath, 'rb') as image_file:
+                        data = image_file.read()
+                    public_url = store_upload_in_r2(data, os.path.basename(filepath))
+                    cursor.execute(f'UPDATE {table} SET image_url = ? WHERE id = ?', (public_url, row['id']))
+                    migrated += 1
+                except Exception:
+                    logging.exception('Could not migrate image for %s', row['title'])
+                    errors.append(row['title'])
+        conn.commit()
+    return jsonify({'success': True, 'migrated': migrated, 'missing': missing, 'errors': errors})
 
 # ==============================================================================
 # PUBLIC CONTENT APIS

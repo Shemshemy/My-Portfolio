@@ -83,7 +83,14 @@ The Flask app uses SQLite locally when `DATABASE_URL` is empty. On Render, the d
    Add `--include-private` to also copy contact messages and visitor analytics. The importer stops if a selected destination table already has rows.
 5. Set the same `DATABASE_URL` in the Render service environment, then deploy the application. The app reads and writes PostgreSQL when this variable is set.
 
-The import copies database rows only. Uploaded image files must also be moved to durable storage, such as Cloudflare R2, and their URLs updated. Bundled images in the repository remain available after deploys.
+The import copies database rows only. Production requires DATABASE_URL and blocks uploads to Render's temporary filesystem. Configure these additional Render variables for persistent project and blog images:
+
+- R2_ENDPOINT_URL: Cloudflare account endpoint, such as https://account-id.r2.cloudflarestorage.com
+- R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY: an R2 token with object read and write access
+- R2_BUCKET: the bucket name
+- R2_PUBLIC_BASE_URL: the public custom domain or public bucket URL used to serve objects
+
+After deploying with these values, sign into /admin and click "Move Existing Uploads to R2". The admin reports files that are no longer present on the server, since redeploys can remove local uploads. Those missing images need to be uploaded again from their originals.
 
 The separate `prisma/` and `fastapi_admin/` examples use different schemas. The Flask migration above uses its own `portfolio_cms` schema.
 
@@ -115,7 +122,7 @@ Render is pre-configured with [`render.yaml`](render.yaml) and [`Procfile`](Proc
    - `PYTHON_VERSION`: `3.11.9`
 5. Click **Create Web Service**.
 
-> **Note on Persistent Storage**: On Render's Free tier, storage is ephemeral. Initial data is safely pre-seeded on startup. If you add a Render Persistent Disk (available on paid plans), set `DATABASE_PATH=/var/data/portfolio.db` and `UPLOAD_FOLDER=/var/data/uploads` to retain uploads permanently across rebuilds.
+> **Note on Persistent Storage**: Render's local filesystem is ephemeral. Production requires DATABASE_URL. Project and blog uploads require the Cloudflare R2 settings above.
 
 ---
 
@@ -181,6 +188,11 @@ Persistent SQLite data and uploaded images are automatically stored in Docker vo
 | `SECRET_KEY` | *(Built-in default)* | Secret key for Flask cookies and sessions. |
 | `DATABASE_PATH` | `portfolio.db` | Absolute or relative path to the SQLite database file. |
 | `UPLOAD_FOLDER` | `assets/images/uploads` | Path where user-uploaded media files are saved. |
+| `R2_ENDPOINT_URL` | *(unset)* | Cloudflare R2 S3-compatible endpoint. |
+| `R2_ACCESS_KEY_ID` | *(unset)* | Cloudflare R2 access key ID. |
+| `R2_SECRET_ACCESS_KEY` | *(unset)* | Cloudflare R2 secret access key. |
+| `R2_BUCKET` | *(unset)* | Cloudflare R2 bucket for uploaded media. |
+| `R2_PUBLIC_BASE_URL` | *(unset)* | Public base URL used to serve R2 media. |
 | `WEB_CONCURRENCY` | `2` | Number of Gunicorn worker processes. |
 | `GUNICORN_THREADS` | `4` | Threads per Gunicorn worker process. |
 

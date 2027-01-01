@@ -500,9 +500,10 @@
             <h2 style="font-size: 1.3rem; color: #fff; margin: 0 0 0.3rem 0;">Projects Management</h2>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Add, modify or delete featured portfolio projects.</p>
           </div>
-          <button onclick="openProjectModal()" class="btn-add">
-            + Add New Project
-          </button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" onclick="migrateUploadsToR2()" class="btn-action btn-edit">Move Existing Uploads to R2</button>
+            <button type="button" onclick="openProjectModal()" class="btn-add">+ Add New Project</button>
+          </div>
         </div>
 
         <div id="projectsList"></div>
@@ -1098,6 +1099,28 @@
         }
       } catch (err) {
         alert('Network error while uploading picture.');
+      }
+    }
+
+    async function migrateUploadsToR2() {
+      if (!confirm('Copy saved project and blog images to permanent Cloudflare R2 storage?')) return;
+      try {
+        const res = await fetch('/api/admin/migrate-uploads', {
+          method: 'POST',
+          headers: { 'X-Admin-Key': adminToken }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Image migration failed.');
+        const message = [
+          'Images moved to R2: ' + data.migrated,
+          data.missing?.length ? 'Files no longer on the server: ' + data.missing.join(', ') : '',
+          data.errors?.length ? 'Upload errors: ' + data.errors.join(', ') : ''
+        ].filter(Boolean).join('\n');
+        alert(message);
+        loadProjects();
+        loadBlogs();
+      } catch (error) {
+        alert(error.message || 'Image migration failed.');
       }
     }
 
