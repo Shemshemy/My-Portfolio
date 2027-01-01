@@ -5,6 +5,40 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
+  function buildProjectTagRows(stack) {
+    const items = (stack || []).slice(0, 4).map(tag =>
+      `<span class="px-2.5 py-1 bg-white border border-zinc-200">${escapeHtml(tag)}</span>`
+    );
+    if ((stack || []).length > 4) {
+      items.push(`<span class="bg-white border border-zinc-200">+${stack.length - 4}</span>`);
+    }
+    const split = Math.ceil(items.length / 2);
+    const rows = [items.slice(0, split), items.slice(split)];
+    return `<div class="project-tags">${rows.map(row =>
+      `<div class="project-tags-row">${row.join('')}</div>`
+    ).join('')}</div>`;
+  }
+
+  function balanceStaticProjectTags() {
+    document.querySelectorAll('#projects-grid .project-card').forEach(card => {
+      const footer = card.lastElementChild;
+      const tags = footer?.firstElementChild;
+      if (!tags || tags.classList.contains('project-actions')) return;
+      const items = Array.from(tags.children);
+      if (!items.length || items[0].classList.contains('project-tags-row')) return;
+      const split = Math.ceil(items.length / 2);
+      const rows = [items.slice(0, split), items.slice(split)].map(row => {
+        const element = document.createElement('div');
+        element.className = 'project-tags-row';
+        element.append(...row);
+        return element;
+      });
+      tags.classList.add('project-tags');
+      tags.replaceChildren(...rows);
+    });
+  }
+  balanceStaticProjectTags();
+
   async function loadTechMarquee() {
     const strip = document.querySelector('.tech-marquee');
     const track = strip?.querySelector('.tech-marquee-track');
@@ -519,10 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   </div>
                 </div>
                 <div class="project-card-footer border-t border-zinc-200/80">
-                  <div class="project-tags flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-                    ${(p.stack_list || []).slice(0, 4).map(tag => `<span class="px-2.5 py-1 bg-white border border-zinc-200">${escapeHtml(tag)}</span>`).join('')}
-                    ${(p.stack_list || []).length > 4 ? `<span class="bg-white border border-zinc-200">+${p.stack_list.length - 4}</span>` : ''}
-                  </div>
+                  ${buildProjectTagRows(p.stack_list || [])}
                   <div class="project-actions">
                   <button class="btn-work-live inline-flex items-center gap-2 bg-zinc-900 text-white hover:bg-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em]" data-project="${key}">Case Details +</button>
                   ${p.live_url ? `<a href="${escapeHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-zinc-300/80 bg-white hover:border-[#FF5500] hover:text-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em] text-zinc-900">Visit Site ↗</a>` : ''}
