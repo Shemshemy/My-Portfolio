@@ -61,22 +61,31 @@ gunicorn --config gunicorn.conf.py app:app
 - Admin portal: [http://localhost:5000/admin](http://localhost:5000/admin) (Configured via `PORTFOLIO_ADMIN_KEY`, default in local dev: `dennis2024`)
 - Health check: [http://localhost:5000/health](http://localhost:5000/health)
 
-## Copy SQLite data to Prisma Postgres
+## Keep portfolio data across deploys
 
-The Prisma schema in `prisma/schema.prisma` matches the portfolio tables. Create an empty Prisma Postgres database, then add its connection string as `DATABASE_URL` in your local `.env` file. Keep this file out of version control. The import script requires a direct PostgreSQL connection string. If your Prisma URL uses `prisma+postgres://`, set `DIRECT_DATABASE_URL` to the direct PostgreSQL URL from your provider as well.
+The Flask app uses SQLite locally when `DATABASE_URL` is empty. On Render, the default filesystem is temporary. Use a hosted PostgreSQL database such as Supabase to keep changes across deploys. The Flask app uses the `portfolio_cms` schema in that database.
 
-From the project directory, with the Python virtual environment active, run
+1. Create a PostgreSQL database and put its PostgreSQL connection string in your local `.env` as `DATABASE_URL`. A Supabase session pooler connection can be used if the direct connection is unavailable.
+2. Back up the data currently on the live site before redeploying. The local `portfolio.db` may differ from the live database. Use the recovered SQLite file as the `--source` when necessary.
+3. Install dependencies and preview the source rows.
 
-```bash
-npm install
-pip install -r prisma/requirements.txt
-npx prisma db push
-python prisma/import_sqlite.py
-```
+   ```bash
+   pip install -r requirements.txt
+   python scripts/migrate_portfolio_postgres.py --source portfolio.db --preview
+   ```
 
-The import copies projects, skills, blogs, and profile data from `portfolio.db` (or `DATABASE_PATH`). It stops if any selected destination table already contains rows. To also copy contact messages and visitor analytics, add `--include-private` to the import command. These tables can contain personal information.
+4. Import into the empty PostgreSQL schema.
 
-The Flask app still reads and writes SQLite. Switching the running site to PostgreSQL requires a separate backend integration. Uploaded image files also need to be moved separately if the destination deployment cannot access the existing files.
+   ```bash
+   python scripts/migrate_portfolio_postgres.py --source portfolio.db
+   ```
+
+   Add `--include-private` to also copy contact messages and visitor analytics. The importer stops if a selected destination table already has rows.
+5. Set the same `DATABASE_URL` in the Render service environment, then deploy the application. The app reads and writes PostgreSQL when this variable is set.
+
+The import copies database rows only. Uploaded image files must also be moved to durable storage, such as Cloudflare R2, and their URLs updated. Bundled images in the repository remain available after deploys.
+
+The separate `prisma/` and `fastapi_admin/` examples use different schemas. The Flask migration above uses its own `portfolio_cms` schema.
 
 ---
 

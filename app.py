@@ -37,6 +37,7 @@ app = Flask(__name__, static_folder=None)
 # Configuration
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_PATH = os.environ.get('DATABASE_PATH', os.path.join(BASE_DIR, 'portfolio.db'))
+DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', os.path.join(BASE_DIR, 'assets', 'images', 'uploads'))
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
 PORT = int(os.environ.get('PORT', 5000))
@@ -115,6 +116,9 @@ except Exception:
 # ==============================================================================
 
 def get_db():
+    if DATABASE_URL:
+        from portfolio_database import PostgresConnection
+        return PostgresConnection(DATABASE_URL)
     conn = sqlite3.connect(DATABASE_PATH)
     conn.row_factory = sqlite3.Row
     return conn
@@ -122,7 +126,7 @@ def get_db():
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
-def init_db():
+def init_db(seed=True):
     with get_db() as conn:
         cursor = conn.cursor()
 
@@ -211,7 +215,8 @@ def init_db():
         conn.commit()
 
         # Seed initial data if tables are empty
-        seed_initial_data(cursor, conn)
+        if seed:
+            seed_initial_data(cursor, conn)
 
 def seed_initial_data(cursor, conn):
     # Seed Projects
@@ -340,7 +345,8 @@ def seed_initial_data(cursor, conn):
     conn.commit()
 
 # Initialize DB on load
-init_db()
+if not DATABASE_URL:
+    init_db()
 
 # ==============================================================================
 # AUTH HELPERS
