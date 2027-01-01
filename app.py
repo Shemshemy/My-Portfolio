@@ -41,6 +41,8 @@ DATABASE_PATH = os.environ.get('DATABASE_PATH', os.path.join(BASE_DIR, 'portfoli
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 experience_init_lock = threading.Lock()
 experience_initialized = [False]
+credential_init_lock = threading.Lock()
+credential_initialized = [False]
 UPLOAD_FOLDER = os.environ.get('UPLOAD_FOLDER', os.path.join(BASE_DIR, 'assets', 'images', 'uploads'))
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
 PORT = int(os.environ.get('PORT', 5000))
@@ -127,7 +129,7 @@ def get_db():
     return conn
 
 def ensure_work_experience():
-    """Create the experience ledger once, preserving the existing public entries."""
+    """Create the editable experience table without inserting portfolio content."""
     with experience_init_lock:
         if experience_initialized[0]:
             return
@@ -151,19 +153,34 @@ def ensure_work_experience():
                         sort_order INTEGER DEFAULT 0
                     )
                 ''')
-                cursor.executemany('''
-                    INSERT INTO work_experience (role, organization, location, period, description, sort_order)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                ''', [
-                    ('Freelance Data Scientist & Web Developer', 'Independent Practice', 'Remote & Nairobi',
-                     '2019 — Present', 'Designing and shipping custom web platforms, OCR workflows, automated reporting pipelines, and predictive ML models for commercial and healthcare clients.', 0),
-                    ('Data, Systems & ICT Support', 'State Department of Lands & Physical Planning', '',
-                     '2025 — 2026', 'Executed IFMIS data integrity audits and validation, resolved departmental hardware and software bottlenecks, and maintained ICT asset infrastructure.', 1),
-                    ('Field Engineer Intern', 'Net Mtaani', '', '2023',
-                     'Maintained network infrastructure and resolved connectivity bottlenecks across client deployments, improving overall network uptime by 15%.', 2),
-                ])
             conn.commit()
         experience_initialized[0] = True
+
+def ensure_credentials():
+    with credential_init_lock:
+        if credential_initialized[0]:
+            return
+        with get_db() as conn:
+            cursor = conn.cursor()
+            if DATABASE_URL:
+                cursor.execute('SELECT pg_advisory_xact_lock(84720137)')
+                cursor.execute("SELECT to_regclass('portfolio_cms.credentials')")
+            else:
+                cursor.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'credentials'")
+            existing = cursor.fetchone()
+            if not existing or not existing[0]:
+                cursor.execute('''
+                    CREATE TABLE credentials (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        credential_type TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        institution TEXT NOT NULL,
+                        period TEXT,
+                        sort_order INTEGER DEFAULT 0
+                    )
+                ''')
+            conn.commit()
+        credential_initialized[0] = True
 
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -658,6 +675,68 @@ def change_work_experience(item_id):
             cursor.execute('UPDATE work_experience SET role = ?, organization = ?, location = ?, period = ?, description = ?, sort_order = ? WHERE id = ?', (*values, item_id))
         else:
             cursor.execute('DELETE FROM work_experience WHERE id = ?', (item_id,))
+        conn.commit()
+    return jsonify({'success': True})
+
+
+@app.route('/api/credentials', methods=['GET'])
+def get_credentials():
+    ensure_credentials()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM credentials ORDER BY sort_order ASC, id ASC')
+        return jsonify({'success': True, 'credentials': [dict(row) for row in cursor.fetchall()]})
+
+
+def credential_values(data):
+    credential_type = str(data.get('credential_type') or '').strip()
+    title = str(data.get('title') or '').strip()
+    institution = str(data.get('institution') or '').strip()
+    period = str(data.get('period') or '').strip()
+    try:
+        order = int(data.get('sort_order', 0))
+    except (TypeError, ValueError):
+        return None
+    if credential_type not in {'Education', 'Certification'} or not title or not institution:
+        return None
+    return credential_type, title, institution, period, order
+
+
+@app.route('/api/admin/credentials', methods=['POST'])
+def add_credential():
+    if not verify_admin_auth():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 401
+    values = credential_values(request.get_json(silent=True) or {})
+    if values is None:
+        return jsonify({'success': False, 'error': 'Type, title, and institution are required.'}), 400
+    ensure_credentials()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO credentials (credential_type, title, institution, period, sort_order) VALUES (?, ?, ?, ?, ?)', values)
+        item_id = cursor.lastrowid
+        conn.commit()
+    return jsonify({'success': True, 'id': item_id}), 201
+
+
+@app.route('/api/admin/credentials/<int:item_id>', methods=['PUT', 'DELETE'])
+def change_credential(item_id):
+    if not verify_admin_auth():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 401
+    values = None
+    if request.method == 'PUT':
+        values = credential_values(request.get_json(silent=True) or {})
+        if values is None:
+            return jsonify({'success': False, 'error': 'Type, title, and institution are required.'}), 400
+    ensure_credentials()
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute('SELECT id FROM credentials WHERE id = ?', (item_id,))
+        if not cursor.fetchone():
+            return jsonify({'success': False, 'error': 'Entry not found'}), 404
+        if request.method == 'PUT':
+            cursor.execute('UPDATE credentials SET credential_type = ?, title = ?, institution = ?, period = ?, sort_order = ? WHERE id = ?', (*values, item_id))
+        else:
+            cursor.execute('DELETE FROM credentials WHERE id = ?', (item_id,))
         conn.commit()
     return jsonify({'success': True})
 

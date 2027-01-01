@@ -150,7 +150,7 @@
     <!-- Top Micro-Navigation Bar -->
     <header class="relative z-30 pt-4 sm:pt-6 flex items-center justify-between gap-3 border-b border-zinc-300/80 pb-3 sm:pb-3.5 text-[10px] sm:text-xs font-semibold tracking-[0.12em] uppercase text-zinc-800">
       <span class="sm:hidden truncate">UI/UX • Data • Code</span>
-      <span class="hidden sm:inline truncate pr-4">UI/UX Developer, Data Scientist &amp; Product Designer</span>
+      <span id="profileTitle" class="hidden sm:inline truncate pr-4">UI/UX Developer, Data Scientist &amp; Product Designer</span>
       <nav class="hidden md:flex items-center gap-7 text-zinc-500" aria-label="Main navigation">
         <a href="#work" class="hover:text-zinc-900 transition-colors">Work</a>
         <a href="#capabilities" class="hover:text-zinc-900 transition-colors">Capabilities</a>
@@ -723,7 +723,7 @@
 
       <!-- Left Column: Narrative & Education -->
       <div class="lg:col-span-5" data-reveal>
-        <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-5">
+        <p id="profileSummary" class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-5">
           I’m <strong class="text-zinc-900 font-semibold">Dennis Shem Limo</strong>, a Nairobi-based Computer Science graduate, Data Scientist, and UI/UX Developer. I bridge the gap between analytical rigor and clean visual execution—building systems that look sharp on the surface and hold up under real data underneath.
         </p>
         <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600 mb-8">
@@ -737,30 +737,9 @@
           </button>
         </div>
 
-        <!-- Education & Certifications Block -->
-        <div class="border-t border-zinc-300/80 pt-6 space-y-4">
-          <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400">Education &amp; Certifications</p>
-          <div class="flex items-start justify-between gap-4 text-sm">
-            <div>
-              <p class="font-semibold text-zinc-900">B.Sc. in Computer Science</p>
-              <p class="text-zinc-500 text-xs">Maseno University</p>
-            </div>
-            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">2016 — 2021</span>
-          </div>
-          <div class="flex items-start justify-between gap-4 text-sm">
-            <div>
-              <p class="font-semibold text-zinc-900">Data Science Core &amp; Advanced AI</p>
-              <p class="text-zinc-500 text-xs">Moringa School</p>
-            </div>
-            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">2025</span>
-          </div>
-          <div class="flex items-start justify-between gap-4 text-sm">
-            <div>
-              <p class="font-semibold text-zinc-900">Cisco CCNA &amp; Cybersecurity</p>
-              <p class="text-zinc-500 text-xs">Cisco Networking Academy</p>
-            </div>
-            <span class="font-mono-tech text-xs text-zinc-500 shrink-0">Certified</span>
-          </div>
+        <div class="border-t border-zinc-300/80 pt-6">
+          <p class="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400 mb-4">Education &amp; Certifications</p>
+          <div id="credentialsLedger" class="space-y-4"></div>
         </div>
       </div>
 
@@ -956,5 +935,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/work-experience.js"></script>
+  <script src="js/credentials.js"></script>
 </body>
 </html>

@@ -210,69 +210,66 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const resumeModalButtons = document.querySelectorAll('.js-open-resume, #resumeModalBtn');
   if (resumeModalButtons.length > 0) {
-    const openResumeModal = () => {
-      const resumeContent = `
-        <div style="display: flex; flex-direction: column; gap: 1.4rem; color: #3f3f46;">
-          <div style="border-bottom: 1px solid #e4e4e7; padding-bottom: 1rem;">
-            <h4 style="font-size: 1.2rem; font-weight: 700; color: #18181b; margin-bottom: 0.25rem;">Dennis Shem O. Limo</h4>
-            <p style="color: #FF5500; font-weight: 600; font-size: 0.92rem;">Data Analyst • Python Developer • Data Science</p>
-            <p style="font-size: 0.85rem; color: #71717a; margin-top: 0.3rem;">
-              📍 Nairobi, Kenya (Remote-Ready) &nbsp;|&nbsp; ✉️ shemdennis5@gmail.com &nbsp;|&nbsp; 📞 +254 721 877 088
-            </p>
-          </div>
-
-          <div>
-            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Education & Certifications</h5>
-            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; color: #27272a;">
-              <li><strong>Maseno University</strong> — Bachelor of Science in Computer Science (2016 – 2021)</li>
-              <li><strong>Moringa School</strong> — Data Science & Artificial Intelligence Certification (2025)</li>
-              <li><strong>Cisco Networking Academy</strong> — Cisco CCNA (Routing & Switching — Full Track) (2019 – 2020)</li>
-              <li><strong>Cisco Networking Academy</strong> — Introduction to Cybersecurity (2026)</li>
-            </ul>
-          </div>
-
-          <div>
-            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Professional Experience</h5>
-            <div style="display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.88rem;">
-              <div>
-                <span style="font-weight: 700; color: #18181b;">Freelance Data Analyst, Developer & Researcher</span> <span style="color: #71717a;">(2019 – Present)</span>
-                <p style="color: #52525b; margin-top: 0.2rem;">End-to-end analytics, automated reporting pipelines, OCR workflows, and predictive ML models.</p>
-              </div>
-              <div>
-                <span style="font-weight: 700; color: #18181b;">IT Intern — Data & Systems Support</span> <span style="color: #71717a;">(State Dept of Lands & Physical Planning)</span>
-                <p style="color: #52525b; margin-top: 0.2rem;">IFMIS quality assurance and validation, departmental hardware/software troubleshooting.</p>
-              </div>
-              <div>
-                <span style="font-weight: 700; color: #18181b;">Field Engineer Intern</span> <span style="color: #71717a;">(Net Mtaani, 2023)</span>
-                <p style="color: #52525b; margin-top: 0.2rem;">Maintained network infrastructure and resolved connectivity bottlenecks, improving uptime by 15%.</p>
-              </div>
-              <div>
-                <span style="font-weight: 700; color: #18181b;">IT Attaché</span> <span style="color: #71717a;">(County Government of Nandi, 2019)</span>
-                <p style="color: #52525b; margin-top: 0.2rem;">Digitized and organized land records using IFMIS databases, enhancing retrieval speed and data integrity.</p>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h5 style="color: #FF5500; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem;">Languages & Availability</h5>
-            <p style="font-size: 0.88rem; color: #52525b;">
-              <strong>Languages:</strong> English (Fluent), Swahili (Fluent)<br>
-              <strong>Availability:</strong> Immediately available for full-time, contract, or remote engagements worldwide.
-            </p>
-          </div>
-
-          <div style="display: flex; gap: 0.75rem; margin-top: 0.25rem; flex-wrap: wrap;">
-            <a href="mailto:shemdennis5@gmail.com" class="btn-primary" style="font-size: 0.86rem; padding: 0.6rem 1.4rem;">
-              Contact Dennis ✉️
-            </a>
-            <a href="https://linkedin.com/in/dennis-limo" target="_blank" rel="noopener" style="padding: 0.6rem 1.4rem; background: #f4f4f5; color: #18181b; border: 1px solid #d4d4d8; border-radius: 999px; font-weight: 600; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-              LinkedIn Profile ↗
-            </a>
-          </div>
-        </div>
-      `;
-      openModal('Curriculum Vitae — Dennis Shem O. Limo', resumeContent);
+    const openResumeModal = async () => {
+      openModal('Curriculum Vitae', '<p style="color:#52525b">Loading your current profile from the portfolio database…</p>');
       logEvent('cv_view', 'Curriculum Vitae Modal');
+      try {
+        const responses = await Promise.all([
+          fetch('/api/profile'), fetch('/api/work-experience'),
+          fetch('/api/credentials'), fetch('/api/projects'), fetch('/api/skills')
+        ]);
+        const data = await Promise.all(responses.map(response => response.json()));
+        if (responses.some(response => !response.ok) || data.some(item => !item.success)) {
+          throw new Error('CV information could not be loaded.');
+        }
+        const profile = data[0].profile || {};
+        const experiences = data[1].entries || [];
+        const credentials = data[2].credentials || [];
+        const projects = data[3].projects || [];
+        const skills = data[4].skills || [];
+        const section = (title, body) => body
+          ? `<section><h5 class="cv-section-title">${title}</h5>${body}</section>`
+          : '';
+        const safeUrl = value => {
+          try {
+            const url = new URL(value, window.location.origin);
+            return ['http:', 'https:'].includes(url.protocol) ? escapeHtml(url.href) : '';
+          } catch (error) {
+            return '';
+          }
+        };
+        const credentialList = credentials.map(item =>
+          `<li><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.institution)}${item.period ? ` (${escapeHtml(item.period)})` : ''}</li>`
+        ).join('');
+        const experienceList = experiences.map(item =>
+          `<article class="cv-entry"><h6>${escapeHtml(item.role)} <span>· ${escapeHtml(item.period)}</span></h6><p class="cv-entry-meta">${escapeHtml(item.organization)}${item.location ? ` · ${escapeHtml(item.location)}` : ''}</p><p>${escapeHtml(item.description)}</p></article>`
+        ).join('');
+        const projectList = projects.map(item => {
+          const url = safeUrl(item.live_url);
+          return `<li><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.subtitle || item.description)}${url ? ` <a href="${url}" target="_blank" rel="noopener">View ↗</a>` : ''}</li>`;
+        }).join('');
+        const skillsList = skills.map(item => escapeHtml(item.name)).join(' · ');
+        const email = escapeHtml(profile.email || '');
+        const cvContent = `
+          <div class="cv-content">
+            <header class="cv-header">
+              <h2>${escapeHtml(profile.full_name || 'Curriculum Vitae')}</h2>
+              <p class="cv-role">${escapeHtml(profile.title || '')}</p>
+              <p>${escapeHtml(profile.location || '')}${email ? ` · <a href="mailto:${email}">${email}</a>` : ''}${profile.phone ? ` · ${escapeHtml(profile.phone)}` : ''}</p>
+            </header>
+            ${section('Professional Summary', profile.bio_long || profile.bio_short ? `<p>${escapeHtml(profile.bio_long || profile.bio_short)}</p>` : '')}
+            ${section('Professional Experience', experienceList)}
+            ${section('Selected Projects', projectList ? `<ul class="cv-project-list">${projectList}</ul>` : '')}
+            ${section('Education & Certifications', credentialList ? `<ul class="cv-project-list">${credentialList}</ul>` : '')}
+            ${section('Technical Skills', skillsList ? `<p>${skillsList}</p>` : '')}
+            <button class="cv-print-action" type="button" onclick="window.print()">Print or Save as PDF</button>
+          </div>
+        `;
+        modalTitle.textContent = `Curriculum Vitae — ${profile.full_name || 'Dennis Shem O. Limo'}`;
+        modalBody.innerHTML = cvContent;
+      } catch (error) {
+        modalBody.textContent = error.message || 'CV information could not be loaded.';
+      }
     };
 
     resumeModalButtons.forEach((btn) => {
@@ -613,10 +610,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const profData = await profRes.json();
         if (profData.success && profData.profile) {
           const prof = profData.profile;
-          if (prof.full_name) {
-            document.querySelectorAll('.hero-name, .about-info h2 .highlight-orange').forEach(el => {
-              // keep brand stylings
-            });
+          if (prof.title) {
+            const title = document.getElementById('profileTitle');
+            if (title) title.textContent = prof.title;
+            document.title = `${prof.full_name || 'Dennis Shem O. Limo'} — ${prof.title}`;
+          }
+          if (prof.bio_short) {
+            const summary = document.getElementById('profileSummary');
+            if (summary) summary.textContent = prof.bio_short;
           }
         }
       }
