@@ -17,9 +17,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!skills.length) return;
       const group = document.createElement('div');
       group.className = 'tech-marquee-group';
+      const techColors = [
+        [/python/i, '#3776ab'], [/sql|postgres/i, '#336791'],
+        [/scikit/i, '#d97706'], [/tensorflow/i, '#e87500'],
+        [/power bi/i, '#b88700'], [/tableau/i, '#2878a5'],
+        [/pandas/i, '#6846a5'], [/ocr/i, '#0f766e'],
+        [/web/i, '#e34f26'], [/cisco/i, '#087da5'],
+        [/jupyter/i, '#d66b19'], [/cloud|render/i, '#6254c7']
+      ];
       skills.forEach(skill => {
         const mark = document.createElement('span');
         mark.className = 'tech-marquee-mark';
+        const color = techColors.find(([pattern]) => pattern.test(skill.name || ''));
+        mark.style.setProperty('--tech-color', color ? color[1] : '#52525b');
         mark.innerHTML = skill.icon_svg;
         group.appendChild(mark);
       });
@@ -497,12 +507,12 @@ document.addEventListener('DOMContentLoaded', () => {
               const num = String(idx + 1).padStart(2, '0');
 
               const row = document.createElement('article');
-              row.className = 'project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between';
+              row.className = 'project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-colors duration-300 flex flex-col justify-between';
               row.dataset.category = /data|machine learning|analytics|statistics/i.test(p.category || '') ? 'data' : 'systems';
               row.innerHTML = `
                 <div>
-                  <div class="relative h-56 w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
-                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
+                  <div class="project-thumbnail relative h-56 w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
+                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="" class="project-thumbnail-image" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
                     <span class="absolute bottom-3 right-3 bg-zinc-900 text-white px-2 py-1 font-mono text-xs">${num}</span>
                   </div>
                   <div class="p-6 sm:p-8">
