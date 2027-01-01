@@ -1003,12 +1003,19 @@
       try {
         const res = await fetch('/api/projects');
         const data = await res.json();
-        if (data.success) {
-          loadedProjects = data.projects;
-          renderProjectsList();
+        if (!res.ok || !data.success || !Array.isArray(data.projects)) {
+          throw new Error('Projects unavailable');
         }
+        loadedProjects = data.projects;
+        renderProjectsList();
       } catch (e) {
-        listEl.innerHTML = '<p style="color: #f87171;">Failed to load projects.</p>';
+        listEl.innerHTML = '<p style="color: #f87171;">Failed to load projects. Check the database connection and try again.</p>';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'btn btn-secondary';
+        retry.textContent = 'Retry loading projects';
+        retry.addEventListener('click', loadProjects);
+        listEl.appendChild(retry);
       }
     }
 
