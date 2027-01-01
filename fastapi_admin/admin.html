@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Control — Dennis Limo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--canvas:#f4f4f5;--ink:#111113;--line:#e4e4e7;--orange:#ff5500;--muted:#62626b;--mono:"JetBrains Mono",monospace}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 Inter,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+    .shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+    aside{background:var(--ink);color:white;padding:28px 18px;position:sticky;top:0;height:100vh}
+    .brand{display:flex;gap:11px;align-items:center;padding:0 8px 26px;border-bottom:1px solid #343438}
+    .brandmark{width:35px;height:35px;background:var(--orange);display:grid;place-items:center;font-weight:800;font-size:19px}
+    .brand b{display:block;font-size:15px}.small{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a1a1aa}
+    nav{display:grid;gap:5px;margin-top:25px}nav a{color:#d4d4d8;text-decoration:none;padding:11px 12px;border-left:2px solid transparent}
+    nav a:hover,nav a.active{color:white;background:#27272a;border-color:var(--orange)}nav span{font:11px var(--mono);color:#a1a1aa;margin-right:10px}
+    .asidefoot{position:absolute;bottom:25px;left:26px;color:#a1a1aa;font:11px var(--mono)}
+    main{padding:clamp(22px,4vw,60px);min-width:0;max-width:1600px;width:100%;margin:auto;align-self:start}
+    .eyebrow{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    h1{font-family:Anton,Impact,sans-serif;font-size:clamp(36px,5vw,68px);font-weight:400;line-height:1.05;text-transform:uppercase;margin:8px 0 12px;letter-spacing:-.025em}
+    h2{font-size:22px;font-weight:800;letter-spacing:-.045em;margin:0}h3{font-size:16px;font-weight:700;margin:0}
+    p{margin:0}.muted{color:var(--muted)}header{margin-bottom:30px}
+    section{scroll-margin-top:18px;margin-bottom:26px}.panel{background:white;border:1px solid var(--line);padding:22px}
+    .sectionhead,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.sectionhead{margin-bottom:18px}
+    .sectionhead .index{font:12px var(--mono);color:var(--orange);margin-right:8px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .metric{background:white;border:1px solid var(--line);padding:16px}.metric strong{display:block;font:600 28px var(--mono);margin-top:5px}
+    .field{display:grid;gap:6px;margin-bottom:13px}.field label,.label{font-size:12px;font-weight:700;color:#3f3f46}
+    input,select,textarea{width:100%;border:1px solid #d4d4d8;border-radius:0;background:white;color:var(--ink);padding:10px 11px;min-height:42px}
+    textarea{resize:vertical;min-height:94px}input[type=checkbox]{width:16px;min-height:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 15px;border:1px solid var(--line);background:white;font-weight:700;text-decoration:none;color:var(--ink)}
+    .btn:hover{background:#f4f4f5}.primary{background:var(--orange);border-color:var(--orange);color:#111113}.primary:hover{background:#eb4e00}.danger{color:#b91c1c}
+    .switches{display:flex;flex-wrap:wrap;gap:8px}.switches button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+    .tag{display:inline-block;border:1px solid var(--line);padding:3px 7px;font:11px var(--mono);text-transform:uppercase}.tag.published{border-color:#fdba8c;background:#fff1e8}
+    .project{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+    .thumb{width:76px;height:54px;object-fit:cover;background:#e4e4e7}.project .actions{display:flex;gap:6px;flex-wrap:wrap}
+    .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}
+    th{font:600 11px var(--mono);text-transform:uppercase;color:var(--muted)}td{font:12px var(--mono)}td select{min-height:34px;padding:5px}
+    .orderrow{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);margin-bottom:5px;background:#fff}
+    .orderrow span{flex:1}.orderrow[draggable=true]{cursor:grab}.orderrow button{min-height:30px;padding:3px 9px}
+    dialog{border:1px solid var(--line);padding:24px;width:min(680px,calc(100% - 24px));max-height:90vh;overflow:auto;color:var(--ink);background:white}
+    dialog::backdrop{background:#11111399}.notice{position:fixed;right:20px;bottom:20px;background:var(--ink);color:white;padding:12px 16px;z-index:10;max-width:90vw}
+    [hidden]{display:none!important}.inline{display:flex;gap:8px;align-items:end}.inline .field{flex:1;margin:0}
+    @media(max-width:850px){.shell{grid-template-columns:1fr}aside{height:auto;position:static;padding:14px 18px}.brand{padding:0;border:0}nav{display:flex;overflow:auto;margin-top:12px}nav a{white-space:nowrap}.asidefoot{display:none}.grid{grid-template-columns:1fr}}
+    @media(max-width:540px){main{padding:16px}.panel{padding:15px}.metrics{grid-template-columns:1fr}.project{grid-template-columns:52px 1fr}.thumb{width:52px;height:44px}.project .actions{grid-column:1/-1}.inline{align-items:stretch;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><div class="brandmark">D</div><div><b>Dennis Limo</b><div class="small">Portfolio admin</div></div></div>
+    <nav aria-label="Dashboard sections">
+      <a class="active" href="#status"><span>01</span>Live controls</a>
+      <a href="#tracks"><span>02</span>Track presets</a>
+      <a href="#projects"><span>03</span>Case studies</a>
+      <a href="#outreach"><span>04</span>Outreach</a>
+    </nav>
+    <div class="asidefoot">DENNISHEM.CO.KE</div>
+  </aside>
+  <main>
+    <header><div class="eyebrow">Portfolio / Administration</div><h1>Command center</h1><p class="muted">Manage your live portfolio, case studies and outreach.</p></header>
+    <section id="status" class="panel">
+      <div class="sectionhead"><h2><span class="index">01</span>Live controls</h2></div>
+      <div class="grid">
+        <div><h3>Availability</h3><p class="muted" style="margin:4px 0 12px">Change the status shown on your portfolio.</p>
+          <div class="switches" id="availability">
+            <button class="btn" data-value="available">Available for Projects</button>
+            <button class="btn" data-value="remote">Open to Remote Roles</button>
+            <button class="btn" data-value="booked">Booked Until</button>
+          </div>
+          <div class="field" id="dateField" hidden style="margin-top:12px"><label for="bookedDate">Booked until</label><input id="bookedDate" type="date"><button class="btn primary" id="saveDate">Save date</button></div>
+        </div>
+        <div><h3>Résumé PDF</h3><p id="resumeInfo" class="muted" style="margin:4px 0 12px">No résumé uploaded.</p>
+          <div class="field"><label for="resumeFile">Replace resume.pdf</label><input id="resumeFile" type="file" accept="application/pdf,.pdf"></div>
+          <button class="btn primary" id="uploadResume">Upload résumé</button>
+        </div>
+      </div>
+    </section>
+    <section id="tracks" class="panel">
+      <div class="sectionhead"><h2><span class="index">02</span>Track presets</h2></div>
+      <div class="grid">
+        <div><div class="field"><label for="trackSelect">Existing track</label><select id="trackSelect"></select></div>
+          <div class="field"><label for="trackSlug">Track slug</label><input id="trackSlug" placeholder="data"></div>
+          <div class="field"><label for="trackHeadline">Hero subheadline</label><textarea id="trackHeadline" placeholder="Describe this portfolio view"></textarea></div>
+          <button class="btn primary" id="saveTrack">Save track</button>
+        </div>
+        <div><h3>Project order</h3><p class="muted" style="margin:4px 0 12px">Drag to reorder, or use the arrow buttons.</p>
+          <div id="trackOrder"></div><div class="inline"><div class="field"><label for="addTrackProject">Add project</label><select id="addTrackProject"></select></div><button class="btn" id="addTrack">Add</button></div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="panel">
+      <div class="sectionhead"><h2><span class="index">03</span>Case studies</h2><button class="btn primary" id="newProject">+ New project</button></div>
+      <div id="projectList"></div>
+    </section>
+    <section id="outreach" class="panel">
+      <div class="sectionhead"><h2><span class="index">04</span>Outreach</h2></div>
+      <div class="metrics">
+        <div class="metric"><div class="eyebrow">Views</div><strong id="totalViews">0</strong></div>
+        <div class="metric"><div class="eyebrow">Project clicks</div><strong id="totalClicks">0</strong></div>
+        <div class="metric"><div class="eyebrow">CV downloads</div><strong id="totalDownloads">0</strong></div>
+      </div>
+      <form class="inline" id="refForm" style="margin-bottom:18px"><div class="field"><label for="refSlug">Referral slug</label><input id="refSlug" placeholder="company-name" required></div><button class="btn primary">Generate link</button></form>
+      <div id="newLink" hidden style="margin-bottom:16px"><div class="inline"><div class="field"><label for="linkValue">Pitch link</label><input id="linkValue" readonly></div><button class="btn" id="copyLink">Copy link</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Ref slug</th><th>Views</th><th>Clicks</th><th>CV</th><th>Last visited</th><th>Status</th></tr></thead><tbody id="refRows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<dialog id="projectDialog">
+  <form id="projectForm">
+    <div class="sectionhead"><h2 id="dialogTitle">New case study</h2><button type="button" class="btn" id="closeDialog">Close</button></div>
+    <div class="grid">
+      <div class="field"><label for="pTitle">Title</label><input id="pTitle" required maxlength="200"></div>
+      <div class="field"><label for="pCategory">Category</label><select id="pCategory"><option>Data &amp; ML</option><option>Full-Stack &amp; UI/UX</option></select></div>
+      <div class="field"><label for="pTags">Stack tags, comma separated</label><input id="pTags"></div>
+      <div class="field"><label for="pStatus">Status</label><select id="pStatus"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+      <div class="field"><label for="pLive">Live URL</label><input id="pLive" type="url"></div>
+      <div class="field"><label for="pGithub">GitHub URL</label><input id="pGithub" type="url"></div>
+    </div>
+    <div class="field"><label for="pOrder">Sort order</label><input id="pOrder" type="number" value="0" required></div>
+    <div class="field"><label for="pProblem">Problem · Markdown</label><textarea id="pProblem"></textarea></div>
+    <div class="field"><label for="pArchitecture">Architecture · Markdown</label><textarea id="pArchitecture"></textarea></div>
+    <div class="field"><label for="pOutcome">Outcome · Markdown</label><textarea id="pOutcome"></textarea></div>
+    <div class="field"><label for="pImage">Screenshot image</label><input id="pImage" type="file" accept="image/*"></div>
+    <button class="btn primary" type="submit">Save case study</button>
+  </form>
+</dialog>
+<div id="notice" class="notice" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id), api='/admin/api';
+let projects=[],tracks=[],order=[],editing=null,noticeTimer;
+function notice(message){$('notice').textContent=message;$('notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').hidden=true,4000)}
+async function request(path,method='GET',body){
+  const options={method,credentials:'same-origin'};
+  if(body instanceof FormData) options.body=body;
+  else if(body!==undefined){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body)}
+  const response=await fetch(api+path,options);
+  if(response.status===401||response.status===403){location.href='/admin/login';throw Error('Please sign in')}
+  if(!response.ok){let detail;try{detail=(await response.json()).detail}catch{}throw Error(typeof detail==='string'?detail:'Request failed ('+response.status+')')}
+  return response.status===204?null:response.json();
+}
+function run(fn){return async event=>{try{await fn(event)}catch(error){notice(error.message)}}}
+function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node}
+function button(label,fn,cls='btn'){const b=el('button',label,cls);b.type='button';b.onclick=run(fn);return b}
+function showSettings(s){
+  document.querySelectorAll('#availability button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===s.availability)));
+  $('dateField').hidden=s.availability!=='booked';$('bookedDate').value=s.booked_until||'';
+  $('resumeInfo').textContent=s.resume_url?'Résumé is live. Upload to replace it.':'No résumé uploaded.';
+  if(s.resume_url){const a=el('a',' View PDF ↗');a.href=s.resume_url;a.target='_blank';$('resumeInfo').append(a)}
+}
+document.querySelectorAll('#availability button').forEach(b=>b.onclick=run(async()=>{
+  if(b.dataset.value==='booked'){$('dateField').hidden=false;$('bookedDate').focus();return}
+  showSettings(await request('/settings','PUT',{availability:b.dataset.value}));notice('Availability saved');
+}));
+$('saveDate').onclick=run(async()=>{showSettings(await request('/settings','PUT',{availability:'booked',booked_until:$('bookedDate').value}));notice('Availability saved')});
+function upload(file){const data=new FormData();data.append('file',file);return data}
+$('uploadResume').onclick=run(async()=>{const file=$('resumeFile').files[0];if(!file)throw Error('Choose a PDF first');showSettings(await request('/resume','POST',upload(file)));$('resumeFile').value='';notice('Résumé updated')});
+function renderProjects(){
+  const root=$('projectList');root.replaceChildren();
+  if(!projects.length)root.append(el('p','No case studies yet.','muted'));
+  projects.forEach(p=>{
+    const row=el('div',undefined,'project'),img=el('img',undefined,'thumb');img.alt='';if(p.image_url)img.src=p.image_url;
+    const info=el('div');info.append(el('h3',p.title),el('p',p.category+' · '+p.stack_tags.join(', '),'muted'),el('span',p.status,'tag '+p.status));
+    const actions=el('div',undefined,'actions');
+    actions.append(button('Edit',()=>openProject(p)),button(p.status==='draft'?'Publish':'Draft',async()=>{
+      await request('/projects/'+p.id,'PUT',{...projectPayload(p),status:p.status==='draft'?'published':'draft'});await loadProjects();notice('Status updated')
+    }),button('Delete',async()=>{
+      if(!confirm('Delete this case study permanently?'))return;
+      await request('/projects/'+p.id,'DELETE');await loadProjects();notice('Case study deleted')
+    },'btn danger'));
+    row.append(img,info,actions);root.append(row);
+  });
+}
+function projectPayload(p){return {title:p.title,category:p.category,stack_tags:p.stack_tags,live_url:p.live_url,github_url:p.github_url,problem:p.problem,architecture:p.architecture,outcome:p.outcome,status:p.status,sort_order:p.sort_order}}
+async function loadProjects(){projects=await request('/projects');renderProjects();refreshAddProjects()}
+function openProject(p=null){
+  editing=p?.id??null;$('dialogTitle').textContent=p?'Edit case study':'New case study';$('projectForm').reset();
+  const values={pTitle:p?.title,pCategory:p?.category,pTags:p?.stack_tags?.join(', '),pStatus:p?.status,pLive:p?.live_url,pGithub:p?.github_url,pOrder:p?.sort_order??projects.length,pProblem:p?.problem,pArchitecture:p?.architecture,pOutcome:p?.outcome};
+  Object.entries(values).forEach(([key,value])=>{if(value!==undefined&&value!==null)$(key).value=value});$('projectDialog').showModal()
+}
+$('newProject').onclick=()=>openProject();$('closeDialog').onclick=()=>$('projectDialog').close();
+$('projectForm').onsubmit=run(async e=>{
+  e.preventDefault();const data={title:$('pTitle').value,category:$('pCategory').value,stack_tags:$('pTags').value.split(',').map(s=>s.trim()).filter(Boolean),status:$('pStatus').value,live_url:$('pLive').value||null,github_url:$('pGithub').value||null,sort_order:Number($('pOrder').value),problem:$('pProblem').value,architecture:$('pArchitecture').value,outcome:$('pOutcome').value};
+  const p=await request('/projects'+(editing?'/'+editing:''),editing?'PUT':'POST',data);editing=p.id;
+  const file=$('pImage').files[0];if(file)await request('/projects/'+p.id+'/image','POST',upload(file));
+  $('projectDialog').close();await loadProjects();notice('Case study saved')
+});
+function refreshAddProjects(){
+  const select=$('addTrackProject');select.replaceChildren();
+  projects.filter(p=>!order.includes(p.id)).forEach(p=>{const o=el('option',p.title);o.value=p.id;select.append(o)});
+}
+function renderOrder(){
+  const root=$('trackOrder');root.replaceChildren();
+  order.forEach((id,i)=>{
+    const row=el('div',undefined,'orderrow');row.draggable=true;row.dataset.index=i;
+    row.append(el('span',(i+1)+'. '+(projects.find(p=>p.id===id)?.title||id)),
+      button('↑',()=>move(i,i-1)),button('↓',()=>move(i,i+1)),button('×',()=>{order.splice(i,1);renderOrder()}));
+    row.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));row.ondragover=e=>e.preventDefault();
+    row.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));move(from,i)};root.append(row)
+  });refreshAddProjects()
+}
+function move(from,to){if(!Number.isInteger(from)||from<0||from>=order.length||to<0||to>=order.length)return;const [id]=order.splice(from,1);order.splice(to,0,id);renderOrder()}
+function selectTrack(slug){
+  const t=tracks.find(t=>t.slug===slug);$('trackSlug').value=t?.slug||'';$('trackHeadline').value=t?.hero_subheadline||'';order=[...(t?.project_ids||[])];renderOrder()
+}
+async function loadTracks(selected){
+  tracks=await request('/tracks');const sel=$('trackSelect');sel.replaceChildren();
+  tracks.forEach(t=>{const o=el('option',t.slug);o.value=t.slug;sel.append(o)});
+  const fresh=el('option','+ New track');fresh.value='';sel.append(fresh);
+  sel.value=selected&&tracks.some(t=>t.slug===selected)?selected:(tracks[0]?.slug||'');selectTrack(sel.value)
+}
+$('trackSelect').onchange=()=>selectTrack($('trackSelect').value);
+$('addTrack').onclick=()=>{const value=$('addTrackProject').value;if(value&&!order.includes(Number(value))){order.push(Number(value));renderOrder()}};
+$('saveTrack').onclick=run(async()=>{const slug=$('trackSlug').value.trim().toLowerCase();await request('/tracks/'+encodeURIComponent(slug),'PUT',{hero_subheadline:$('trackHeadline').value,project_ids:order});await loadTracks(slug);notice('Track saved')});
+function pitch(slug){return 'https://dennishem.co.ke/?ref='+encodeURIComponent(slug)}
+async function loadRefs(){
+  const refs=await request('/outreach'),root=$('refRows');root.replaceChildren();
+  $('totalViews').textContent=refs.reduce((n,r)=>n+Number(r.total_views),0).toLocaleString();
+  $('totalClicks').textContent=refs.reduce((n,r)=>n+Number(r.project_clicks),0).toLocaleString();
+  $('totalDownloads').textContent=refs.reduce((n,r)=>n+Number(r.cv_downloads),0).toLocaleString();
+  refs.forEach(r=>{
+    const tr=el('tr'),name=el('td'),a=el('a',r.slug);a.href=pitch(r.slug);a.target='_blank';name.append(a);tr.append(name);
+    [r.total_views,r.project_clicks,r.cv_downloads,r.last_visited?new Date(r.last_visited).toLocaleString():'—'].forEach(v=>tr.append(el('td',v)));
+    const td=el('td'),sel=el('select');['Sent','Viewed','Replied','Closed'].forEach(s=>{const o=el('option',s);o.value=s;sel.append(o)});sel.value=r.status;
+    sel.onchange=run(async()=>{await request('/outreach/'+encodeURIComponent(r.slug),'PUT',{slug:r.slug,status:sel.value});notice('Status updated')});td.append(sel);tr.append(td);root.append(tr)
+  })
+}
+$('refForm').onsubmit=run(async e=>{e.preventDefault();const r=await request('/outreach','POST',{slug:$('refSlug').value,status:'Sent'});$('linkValue').value=pitch(r.slug);$('newLink').hidden=false;$('refSlug').value='';await loadRefs();notice('Pitch link created')});
+$('copyLink').onclick=run(async()=>{await navigator.clipboard.writeText($('linkValue').value);notice('Link copied')});
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')});
+run(async()=>{showSettings(await request('/settings'));await loadProjects();await loadTracks();await loadRefs()})();
+</script>
+</body>
+</html>

@@ -460,37 +460,45 @@ document.addEventListener('DOMContentLoaded', () => {
       const projRes = await fetch('/api/projects');
       if (projRes.ok) {
         const projData = await projRes.json();
-        if (projData.success && projData.projects && projData.projects.length > 0) {
-          const worksGrid = document.querySelector('.works-grid');
+        if (projData.success && Array.isArray(projData.projects)) {
+          const worksGrid = document.getElementById('projects-grid');
           if (worksGrid) {
             worksGrid.innerHTML = '';
+            Object.keys(dynamicProjectsMap).forEach(key => delete dynamicProjectsMap[key]);
             projData.projects.forEach((p, idx) => {
               const key = 'proj_' + p.id;
               dynamicProjectsMap[key] = p;
               const num = String(idx + 1).padStart(2, '0');
 
-              const row = document.createElement('div');
-              row.className = 'py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center group hover:bg-white/60 transition-colors px-2 -mx-2';
+              const row = document.createElement('article');
+              row.className = 'project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between';
+              row.dataset.category = /data|machine learning|analytics|statistics/i.test(p.category || '') ? 'data' : 'systems';
               row.innerHTML = `
-                <div class="lg:col-span-1 font-mono text-sm text-zinc-400 group-hover:text-[#FF5500] transition-colors">${num}</div>
-                <div class="lg:col-span-5">
-                  <div class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-1.5">${escapeHtml(p.category || 'Featured Work')}</div>
-                  <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-900 leading-none mb-2">${escapeHtml(p.title)}</h3>
-                  <p class="text-sm text-zinc-600 leading-relaxed max-w-md">${escapeHtml(p.subtitle || (p.description ? p.description.substring(0, 110) + '...' : ''))}</p>
-                </div>
-                <div class="lg:col-span-3">
-                  <div class="aspect-[16/9] w-full overflow-hidden border border-zinc-300/80 bg-zinc-100">
-                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-300" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
+                <div>
+                  <div class="relative h-56 w-full overflow-hidden bg-zinc-100 border-b border-zinc-200">
+                    <img src="${escapeHtml(p.image_url || 'assets/images/blog-1.jpg')}" alt="" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null;this.src='assets/images/blog-1.jpg'">
+                    <span class="absolute bottom-3 right-3 bg-zinc-900 text-white px-2 py-1 font-mono text-xs">${num}</span>
+                  </div>
+                  <div class="p-6 sm:p-8">
+                    <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">${escapeHtml(p.category || 'Featured Work')}</div>
+                    <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight text-zinc-900 leading-[1.02] mb-3">${escapeHtml(p.title)}</h3>
+                    <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">${escapeHtml(p.subtitle || (p.description || '').slice(0, 180))}</p>
                   </div>
                 </div>
-                <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-3">
+                <div class="project-card-footer border-t border-zinc-200/80">
+                  <div class="project-tags flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
+                    ${(p.stack_list || []).map(tag => `<span class="px-2.5 py-1 bg-white border border-zinc-200">${escapeHtml(tag)}</span>`).join('')}
+                  </div>
+                  <div class="project-actions">
                   <button class="btn-work-live inline-flex items-center gap-2 bg-zinc-900 text-white hover:bg-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em]" data-project="${key}">Case Details +</button>
                   ${p.live_url ? `<a href="${escapeHtml(p.live_url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-zinc-300/80 bg-white hover:border-[#FF5500] hover:text-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em] text-zinc-900">Visit Site ↗</a>` : ''}
+                  </div>
                 </div>
               `;
               worksGrid.appendChild(row);
             });
             bindProjectDetailButtons();
+            document.dispatchEvent(new CustomEvent('portfolio:projects-loaded'));
           }
         }
       }
@@ -649,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectsGrid = document.getElementById('projects-grid');
-  const projectCards = Array.from(document.querySelectorAll('#projects-grid .project-card'));
+  let projectCards = Array.from(document.querySelectorAll('#projects-grid .project-card'));
   const prevBtn = document.getElementById('projectsPrevBtn');
   const nextBtn = document.getElementById('projectsNextBtn');
   const pageCounter = document.getElementById('projectsPageCounter');
@@ -663,7 +671,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderProjectStage(animate = true) {
-    if (!projectCards.length) return;
+    if (!projectCards.length) {
+      if (pageCounter) pageCounter.textContent = '00 / 00';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      if (dotsContainer) dotsContainer.replaceChildren();
+      return;
+    }
     const perPage = getPerPage();
     const matching = projectCards.filter(
       (card) => activeFilter === 'all' || card.getAttribute('data-category') === activeFilter
@@ -776,6 +790,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.addEventListener('resize', () => renderProjectStage(false));
+  document.addEventListener('portfolio:projects-loaded', () => {
+    projectCards = Array.from(document.querySelectorAll('#projects-grid .project-card'));
+    currentPage = 0;
+    const allFilter = document.querySelector('.filter-btn[data-filter="all"]');
+    if (allFilter) allFilter.textContent = `All (${String(projectCards.length).padStart(2, '0')})`;
+    renderProjectStage(false);
+  });
   renderProjectStage(false);
 
   const copyEmailBtn = document.getElementById('copy-email-btn');
