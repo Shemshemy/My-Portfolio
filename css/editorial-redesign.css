@@ -1,6 +1,8 @@
 /* Pure Architectural Editorial System — synced with portfolio/index.html */
 :root {
   --primary-orange: #FF5500;
+  --secondary-gray: #71717a;
+  --surface-secondary: #e4e4e7;
   --text-primary: #18181b;
   --text-secondary: #52525b;
   --text-muted: #71717a;
@@ -29,6 +31,11 @@ body.no-scroll {
 ::-webkit-scrollbar-thumb { background: #d4d4d8; }
 ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
 ::selection { color: #ffffff; background: #FF5500; }
+
+/* Quiet grey surfaces carry secondary content while orange stays the accent. */
+#projects-controls { border-color: var(--surface-secondary); }
+#project-filters button:not(.active) { border-color: var(--surface-secondary); color: var(--secondary-gray); }
+#project-filters button:not(.active):hover { border-color: var(--secondary-gray); color: var(--text-primary); }
 
 .font-display { font-family: 'Anton', sans-serif; }
 .font-sans { font-family: 'Inter', sans-serif; }

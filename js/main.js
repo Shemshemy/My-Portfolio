@@ -518,20 +518,53 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initial binding for pre-rendered blogs
   bindBlogCardClicks();
 
+  function renderProjectSkeletons(grid) {
+    grid.setAttribute('aria-busy', 'true');
+    grid.replaceChildren(...Array.from({ length: 3 }, () => {
+      const card = document.createElement('article');
+      card.className = 'project-skeleton';
+      card.setAttribute('aria-hidden', 'true');
+      card.innerHTML = `
+        <div class="project-skeleton-thumb"></div>
+        <div class="project-skeleton-body">
+          <span class="project-skeleton-line short"></span>
+          <span class="project-skeleton-line title"></span>
+          <span class="project-skeleton-line"></span>
+          <span class="project-skeleton-line medium"></span>
+        </div>
+        <div class="project-skeleton-footer">
+          <div class="project-skeleton-tags"><i></i><i></i><i></i></div>
+          <div class="project-skeleton-actions"><i></i><i></i></div>
+        </div>`;
+      return card;
+    }));
+  }
+
   // ==========================================================================
   // DYNAMIC CMS SYNC (FETCH FROM FLASK API)
   // ==========================================================================
   async function syncDynamicContent() {
     try {
-      // 1. Projects
-      const projRes = await fetch('/api/projects');
-      if (projRes.ok) {
+      // 1. Projects: render only database results, with skeletons while waiting.
+      const worksGrid = document.getElementById('projects-grid');
+      try {
+        const projRes = await fetch('/api/projects', { cache: 'no-store' });
+        if (!projRes.ok) throw new Error(`Projects request failed (${projRes.status})`);
         const projData = await projRes.json();
-        if (projData.success && Array.isArray(projData.projects)) {
-          const worksGrid = document.getElementById('projects-grid');
-          if (worksGrid) {
-            worksGrid.innerHTML = '';
-            Object.keys(dynamicProjectsMap).forEach(key => delete dynamicProjectsMap[key]);
+        if (!projData.success || !Array.isArray(projData.projects)) {
+          throw new Error('Projects response was invalid');
+        }
+
+        if (worksGrid) {
+          worksGrid.setAttribute('aria-busy', 'false');
+          worksGrid.replaceChildren();
+          Object.keys(dynamicProjectsMap).forEach(key => delete dynamicProjectsMap[key]);
+          if (projData.projects.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'col-span-full border border-zinc-200 bg-zinc-100/70 px-6 py-8 text-center text-sm text-zinc-600';
+            empty.textContent = 'Published projects will appear here.';
+            worksGrid.appendChild(empty);
+          } else {
             projData.projects.forEach((p, idx) => {
               const key = 'proj_' + p.id;
               dynamicProjectsMap[key] = p;
@@ -563,8 +596,30 @@ document.addEventListener('DOMContentLoaded', () => {
               worksGrid.appendChild(row);
             });
             bindProjectDetailButtons();
-            document.dispatchEvent(new CustomEvent('portfolio:projects-loaded'));
           }
+          document.dispatchEvent(new CustomEvent('portfolio:projects-loaded'));
+        }
+      } catch (projectError) {
+        console.warn('Could not load projects:', projectError);
+        if (worksGrid) {
+          worksGrid.setAttribute('aria-busy', 'false');
+          const errorState = document.createElement('div');
+          errorState.className = 'col-span-full flex flex-col items-center gap-3 border border-zinc-200 bg-zinc-100/70 px-6 py-8 text-center';
+          const message = document.createElement('p');
+          message.className = 'text-sm text-zinc-600';
+          message.textContent = 'Projects could not load right now.';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'border border-zinc-300 bg-white px-4 py-2 font-mono-tech text-xs uppercase tracking-wider text-zinc-700 transition-colors hover:border-[#FF5500] hover:text-[#FF5500]';
+          retry.textContent = 'Try again';
+          retry.addEventListener('click', () => {
+            renderProjectSkeletons(worksGrid);
+            syncDynamicContent();
+          }, { once: true });
+          errorState.append(message, retry);
+          worksGrid.replaceChildren(errorState);
+          const counter = document.getElementById('projectsPageCounter');
+          if (counter) counter.textContent = 'Projects unavailable';
         }
       }
 

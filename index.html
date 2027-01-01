@@ -197,16 +197,16 @@
     <div aria-hidden="true" class="hero-scrim sm:hidden pointer-events-none absolute inset-x-0 bottom-0 h-56 z-20 bg-gradient-to-t from-[#F4F4F5] via-[#F4F4F5]/95 to-transparent"></div>
 
     <!-- Layer 3A: Left Bio Column (Full-width bottom stack on mobile, bottom-left on sm+) -->
-    <div class="hero-intro absolute bottom-5 sm:bottom-9 lg:bottom-11 inset-x-5 sm:inset-x-auto sm:left-10 lg:left-14 z-30 sm:max-w-[260px]">
+    <div class="hero-intro absolute bottom-5 sm:bottom-9 lg:bottom-11 inset-x-5 sm:inset-x-auto sm:left-10 lg:left-14 z-30 sm:max-w-[380px]">
       <p class="font-display text-lg sm:text-2xl lg:text-3xl text-zinc-900 tracking-wide leading-none mb-0.5 sm:mb-1">
         Hello, I’m
       </p>
       <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase text-zinc-900 leading-[0.88] tracking-tight mb-2 sm:mb-3.5">
         DENNIS
       </h2>
-      <p class="text-xs sm:text-sm leading-relaxed text-zinc-700 sm:text-zinc-600 min-h-[2.6rem] sm:min-h-[3.25rem]">
-        I build <span id="heroTypewriter" class="text-zinc-900 font-semibold">high-craft interfaces,</span><span class="typewriter-cursor" aria-hidden="true">|</span>
-        <span class="block text-zinc-600 mt-0.5">engineered with data &amp; code.</span>
+      <p class="hero-intro-copy min-h-[3.4rem] text-sm sm:text-base leading-relaxed text-zinc-700 sm:text-zinc-600">
+        <span class="hero-build-lead">I BUILD</span> <span id="heroTypewriter" class="hero-build-phrase">high-craft interfaces,</span><span class="typewriter-cursor" aria-hidden="true">|</span>
+        <span class="hero-build-support">Built to ship. Grounded in data &amp; code.</span>
       </p>
 
       <!-- Mobile 3-Discipline Strip (Mirrors Desktop Right Column) -->
@@ -266,7 +266,7 @@
         <!-- Interactive Category Filters -->
         <div class="flex flex-wrap items-center gap-2" id="project-filters">
           <button data-filter="all" class="filter-btn active px-4 py-2 text-xs font-mono-tech uppercase tracking-wider border border-zinc-900 bg-zinc-900 text-white transition-colors">
-            All (06)
+            All
           </button>
           <button data-filter="data" class="filter-btn px-4 py-2 text-xs font-mono-tech uppercase tracking-wider border border-zinc-300 text-zinc-700 hover:border-zinc-900 transition-colors">
             Data &amp; ML
@@ -278,332 +278,58 @@
       </div>
 
       <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" id="projects-grid">
-
-        <!-- Project 01: iGaming Player Churn Engine -->
-        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>PIPELINE // TEMPORAL_CHURN_V2</span>
-                <span class="text-[#FF5500]">LIGHTGBM + DUCKDB</span>
-              </div>
-              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
-                <path d="M0 85 H400 M0 50 H400 M0 15 H400" stroke="#27272A" stroke-width="1" stroke-dasharray="3 3" />
-                <path d="M10 82 C60 80, 95 68, 140 52 C185 36, 230 22, 290 18 C335 15, 365 14, 390 12" stroke="#FF5500" stroke-width="2.5" fill="none" />
-                <path d="M10 82 C60 80, 95 68, 140 52 C185 36, 230 22, 290 18 C335 15, 365 14, 390 12 L390 95 L10 95 Z" fill="#FF5500" fill-opacity="0.14" />
-                <circle cx="140" cy="52" r="4" fill="#FF5500" />
-                <circle cx="290" cy="18" r="4" fill="#FF5500" />
-                <text x="148" y="48" fill="#E4E4E7" font-family="JetBrains Mono, monospace" font-size="9">t-14d window</text>
-                <text x="298" y="28" fill="#FF5500" font-family="JetBrains Mono, monospace" font-size="9">Retention Signal</text>
-              </svg>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>LEAKAGE-FREE FEATURE WINDOWS</span>
-                <span>01 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                Machine Learning Engineering
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                iGaming Player Churn Engine
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                End-to-end predictive churn pipeline engineered with user-relative temporal observation windows in DuckDB and LightGBM to eliminate target leakage and surface actionable player retention cohorts.
-              </p>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10" id="projects-grid" aria-busy="true" aria-live="polite">
+        <article class="project-skeleton" aria-hidden="true">
+          <div class="project-skeleton-thumb"></div>
+          <div class="project-skeleton-body">
+            <span class="project-skeleton-line short"></span>
+            <span class="project-skeleton-line title"></span>
+            <span class="project-skeleton-line"></span>
+            <span class="project-skeleton-line medium"></span>
           </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">DuckDB</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">LightGBM</span>
-            </div>
-            <a href="https://github.com/Shemshemy/churning" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0">
-              <span>Source</span>
-              <span>↗</span>
-            </a>
+          <div class="project-skeleton-footer">
+            <div class="project-skeleton-tags"><i></i><i></i><i></i></div>
+            <div class="project-skeleton-actions"><i></i><i></i></div>
           </div>
         </article>
-
-        <!-- Project 02: OrbitIQ -->
-        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>EDTECH // ORBITIQ CAREER ENGINE</span>
-                <span class="text-[#FF5500] font-semibold">OCR + PYTHON</span>
-              </div>
-              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-mono-tech text-[10px] uppercase text-zinc-500">SLIP_OCR → CLUSTER_SCORE</span>
-                  <span class="font-mono-tech text-[10px] font-semibold text-zinc-900">PDF REPORT</span>
-                </div>
-                <div class="space-y-1.5">
-                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[88%] bg-[#FF5500]"></div></div>
-                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[74%] bg-zinc-800"></div></div>
-                  <div class="h-2 w-full bg-zinc-100 overflow-hidden"><div class="h-full w-[62%] bg-zinc-400"></div></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>PYTHON + OCR + RENDER</span>
-                <span>02 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                Applied AI &amp; Web Platform
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                OrbitIQ Placement &amp; Pathway Advisor
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                Extracts grades directly from student KCSE result slips via automated OCR, computes KUCCPS university cluster eligibility, and compiles downloadable PDF career roadmaps.
-              </p>
-            </div>
+        <article class="project-skeleton" aria-hidden="true">
+          <div class="project-skeleton-thumb"></div>
+          <div class="project-skeleton-body">
+            <span class="project-skeleton-line short"></span>
+            <span class="project-skeleton-line title"></span>
+            <span class="project-skeleton-line"></span>
+            <span class="project-skeleton-line medium"></span>
           </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">OCR</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Render</span>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="orbitiq">Details +</button>
-              <a href="https://orbitiq-cic0.onrender.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
-                <span>Live Demo</span>
-                <span>↗</span>
-              </a>
-            </div>
+          <div class="project-skeleton-footer">
+            <div class="project-skeleton-tags"><i></i><i></i><i></i></div>
+            <div class="project-skeleton-actions"><i></i><i></i></div>
           </div>
         </article>
-
-        <!-- Project 03: Autonomous Data Anomaly Agent -->
-        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>AGENTIC_QA // ANOMALY_REMEDIATION</span>
-                <span class="text-[#FF5500]">LANGGRAPH + ISOLATION FOREST</span>
-              </div>
-              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
-                <line x1="65" y1="50" x2="165" y2="50" stroke="#52525B" stroke-width="1.5" />
-                <line x1="165" y1="50" x2="265" y2="28" stroke="#FF5500" stroke-width="1.5" />
-                <line x1="165" y1="50" x2="265" y2="72" stroke="#52525B" stroke-width="1.5" />
-                <line x1="265" y1="28" x2="350" y2="50" stroke="#FF5500" stroke-width="1.5" />
-                <line x1="265" y1="72" x2="350" y2="50" stroke="#52525B" stroke-width="1.5" />
-                <rect x="20" y="34" width="75" height="32" fill="#18181B" stroke="#71717A" />
-                <text x="57" y="54" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono, monospace" font-size="9">INGEST</text>
-                <rect x="130" y="34" width="85" height="32" fill="#18181B" stroke="#FF5500" />
-                <text x="172" y="54" text-anchor="middle" fill="#FF5500" font-family="JetBrains Mono, monospace" font-size="9">DETECT</text>
-                <rect x="240" y="14" width="75" height="28" fill="#FF5500" fill-opacity="0.18" stroke="#FF5500" />
-                <text x="277" y="32" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9">REMEDIATE</text>
-                <rect x="240" y="58" width="75" height="28" fill="#18181B" stroke="#52525B" />
-                <text x="277" y="76" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="9">QUARANTINE</text>
-              </svg>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>AUTONOMOUS DATA INTEGRITY</span>
-                <span>03 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                AI Agents &amp; Data Engineering
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                Autonomous Data Anomaly Agent
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                Stateful LangGraph workflow combining DuckDB analytical queries with Isolation Forest outlier detection to flag, explain, and automatically remediate corrupt transaction records before downstream ingestion.
-              </p>
-            </div>
+        <article class="project-skeleton" aria-hidden="true">
+          <div class="project-skeleton-thumb"></div>
+          <div class="project-skeleton-body">
+            <span class="project-skeleton-line short"></span>
+            <span class="project-skeleton-line title"></span>
+            <span class="project-skeleton-line"></span>
+            <span class="project-skeleton-line medium"></span>
           </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">LangGraph</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Scikit-Learn</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">DuckDB</span>
-            </div>
-            <a href="https://github.com/Shemshemy" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0">
-              <span>GitHub</span>
-              <span>↗</span>
-            </a>
+          <div class="project-skeleton-footer">
+            <div class="project-skeleton-tags"><i></i><i></i><i></i></div>
+            <div class="project-skeleton-actions"><i></i><i></i></div>
           </div>
         </article>
-
-        <!-- Project 04: Business Loan Application Platform -->
-        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>SAAS // MICROFINANCE WORKFLOW</span>
-                <span class="text-zinc-900 font-semibold">RBAC + AUDIT LOGS</span>
-              </div>
-              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5">
-                <div class="flex items-center justify-between border-b border-zinc-100 pb-2 mb-2.5">
-                  <span class="font-display text-sm tracking-wider uppercase text-zinc-900">LOAN ENGINE</span>
-                  <span class="px-2 py-0.5 bg-[#FF5500]/10 text-[#FF5500] font-mono-tech text-[10px]">ZERO-TRUST RBAC</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-8 bg-zinc-800"></span></div>
-                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-10 bg-[#FF5500]"></span></div>
-                  <div class="h-12 bg-zinc-100 border border-zinc-200 p-1.5 flex flex-col justify-end"><span class="block h-1.5 w-7 bg-zinc-800"></span></div>
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>PYTHON + SESSION SECURITY</span>
-                <span>04 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                Commercial SaaS &amp; Security
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                Business Loan Application Platform
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                Secure microfinance loan management system with granular role-based access control (RBAC), audit-ready approval tracking, and strict session termination protocols.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">RBAC</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Audit Logs</span>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="loan">Details +</button>
-              <a href="https://menace.pythonanywhere.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
-                <span>Live Site</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 05: Dengue Fever Clinical Analytics -->
-        <article data-category="data" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-zinc-950 overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>HEALTHCARE // LONGITUDINAL_STUDY</span>
-                <span class="text-[#FF5500]">PANDAS + POWER BI</span>
-              </div>
-              <svg class="w-full h-28" viewBox="0 0 400 100" fill="none">
-                <polyline points="15,75 55,62 95,68 135,48 175,54 215,35 255,40" stroke="#A1A1AA" stroke-width="2" fill="none" />
-                <polygon points="255,40 385,18 385,54 255,40" fill="#FF5500" fill-opacity="0.18" />
-                <line x1="255" y1="40" x2="385" y2="34" stroke="#FF5500" stroke-width="2.5" stroke-dasharray="4 3" />
-                <circle cx="255" cy="40" r="4.5" fill="#FF5500" />
-              </svg>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-400">
-                <span>1-YEAR CLINICAL SURVEILLANCE</span>
-                <span>05 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                Healthcare Data Analytics
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                Dengue Fever Clinical Analytics
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                1-year longitudinal clinical data analysis tracking dengue fever infection trends, seasonal peaks, and patient risk cohorts via Python and Power BI dashboards.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Pandas</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Power BI</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Seaborn</span>
-            </div>
-            <button class="btn-work-live inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500] shrink-0" data-project="dengue">
-              <span>Case Study</span>
-              <span>+</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Project 06: Koitalel Samoei University Portal -->
-        <article data-category="systems" data-reveal class="project-card group border border-zinc-200 bg-[#FAFAFA] hover:border-zinc-900 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <div class="relative h-56 w-full bg-[#F4F4F5] blueprint-grid overflow-hidden p-6 flex flex-col justify-between border-b border-zinc-200">
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>CIVIC_UX // PORTAL ARCHITECTURE</span>
-                <span class="text-zinc-900 font-semibold">MOBILE-FIRST REDESIGN</span>
-              </div>
-              <div class="mx-auto w-full max-w-sm bg-white border border-zinc-300 shadow-sm p-3.5 flex items-center justify-between gap-3">
-                <div class="space-y-2 flex-1">
-                  <div class="h-2.5 w-24 bg-zinc-900"></div>
-                  <div class="h-2 w-full bg-zinc-200"></div>
-                  <div class="h-2 w-4/5 bg-zinc-200"></div>
-                </div>
-                <div class="px-3 py-2 bg-[#FF5500] text-white font-mono-tech text-[10px] uppercase">
-                  LIVE SYSTEM
-                </div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] font-mono-tech text-zinc-500">
-                <span>PYTHON + ADMIN CMS + UX</span>
-                <span>06 / 06</span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <div class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#FF5500] mb-2">
-                Enterprise UI/UX &amp; Backend
-              </div>
-              <h3 class="font-display text-3xl sm:text-[2.15rem] uppercase tracking-tight leading-[1.02] text-zinc-900 mb-3 group-hover:text-[#FF5500] transition-colors">
-                Koitalel Samoei University Portal
-              </h3>
-              <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-600">
-                Public client-facing portal and comprehensive administrative CMS built for institutional content editing, dynamic role management, and mobile-first navigation.
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 sm:px-8 py-4 border-t border-zinc-200/80 flex items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Python</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">Admin CMS</span>
-              <span class="px-2.5 py-1 bg-white border border-zinc-200">UX Systems</span>
-            </div>
-            <div class="flex items-center gap-4 shrink-0">
-              <button class="btn-work-live text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-500 hover:text-[#FF5500]" data-project="ksu">Details +</button>
-              <a href="https://ksu-5wmg.onrender.com" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider font-semibold text-zinc-900 hover:text-[#FF5500]">
-                <span>Live Site</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
       </div>
 
-      <!-- Compact Project Stage Controls (Prev / Page Indicator / Next) -->
       <div class="mt-8 pt-6 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-4" id="projects-controls">
         <div class="flex items-center gap-4">
-          <span id="projectsPageCounter" class="font-mono-tech text-xs uppercase tracking-[0.12em] text-zinc-500">01 — 02 / 06</span>
+          <span id="projectsPageCounter" class="font-mono-tech text-xs uppercase tracking-[0.12em] text-zinc-500">Loading projects…</span>
           <div id="projectsDots" class="flex items-center gap-2" aria-label="Project pages"></div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="projectsPrevBtn" class="px-4 py-2.5 border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 font-mono-tech text-xs uppercase tracking-wider transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <button type="button" id="projectsPrevBtn" disabled class="px-4 py-2.5 border border-zinc-300 bg-white hover:border-zinc-900 text-zinc-900 font-mono-tech text-xs uppercase tracking-wider transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             ← Prev
           </button>
-          <button type="button" id="projectsNextBtn" class="px-4 py-2.5 border border-zinc-900 bg-zinc-900 hover:bg-[#FF5500] hover:border-[#FF5500] text-white font-mono-tech text-xs uppercase tracking-wider transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          <button type="button" id="projectsNextBtn" disabled class="px-4 py-2.5 border border-zinc-900 bg-zinc-900 hover:bg-[#FF5500] hover:border-[#FF5500] text-white font-mono-tech text-xs uppercase tracking-wider transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
             Next →
           </button>
         </div>
