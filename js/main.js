@@ -487,7 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <div class="project-card-footer border-t border-zinc-200/80">
                   <div class="project-tags flex flex-wrap gap-1.5 font-mono-tech text-[11px] text-zinc-600">
-                    ${(p.stack_list || []).map(tag => `<span class="px-2.5 py-1 bg-white border border-zinc-200">${escapeHtml(tag)}</span>`).join('')}
+                    ${(p.stack_list || []).slice(0, 4).map(tag => `<span class="px-2.5 py-1 bg-white border border-zinc-200">${escapeHtml(tag)}</span>`).join('')}
+                    ${(p.stack_list || []).length > 4 ? `<span class="bg-white border border-zinc-200">+${p.stack_list.length - 4}</span>` : ''}
                   </div>
                   <div class="project-actions">
                   <button class="btn-work-live inline-flex items-center gap-2 bg-zinc-900 text-white hover:bg-[#FF5500] transition-colors px-5 py-3 text-xs font-mono uppercase tracking-[0.1em]" data-project="${key}">Case Details +</button>
@@ -667,7 +668,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentPage = 0;
 
   function getPerPage() {
-    return window.innerWidth >= 768 ? 2 : 1;
+    if (window.innerWidth >= 1600) return 4;
+    if (window.innerWidth >= 1100) return 3;
+    return 2;
   }
 
   function renderProjectStage(animate = true) {
